@@ -11,7 +11,7 @@ function show(p){
   setTimeout(function(){$("sName").focus()},30);
 }
 function hide(){cur=null;main().classList.remove("socmode");$("socForm").hidden=true}
-function err(i,m){var e=$(i==="sName"?"sEName":"sEEmail");e.textContent=m;e.classList.toggle("show",!!m);$(i).classList.toggle("bad",!!m)}
+function err(i,m){var e=$(i==="sName"?"sEName":"sEEmail");mjIconText(e,m?"warning":null,m);e.classList.toggle("show",!!m);$(i).classList.toggle("bad",!!m)}
 function go(){
   var n=$("sName").value.trim().replace(/\s+/g," "),em=$("sEmail").value.trim(),bad=0;
   err("sName",!n?"Vui lòng nhập họ và tên.":n.length<2?"Họ và tên cần ít nhất 2 ký tự.":"");

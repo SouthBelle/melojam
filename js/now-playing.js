@@ -4,7 +4,7 @@ var $=function(i){return document.getElementById(i)};
 /* ===== Toast (dùng lại #mjToast của app) ===== */
 function toast(msg){
   var t=$("mjToast");if(!t)return;
-  t.hidden=false;t.innerHTML="<i>✓</i><span></span>";t.querySelector("span").textContent=msg;
+  t.hidden=false;t.innerHTML='<i>'+mjIcon("check")+'</i><span></span>';t.querySelector("span").textContent=msg;
   t.classList.remove("show");void t.offsetWidth;t.classList.add("show");
   clearTimeout(toast._t);toast._t=setTimeout(function(){t.hidden=true;t.classList.remove("show")},3100);
 }
@@ -353,6 +353,7 @@ function closeMenu(restore){
 var IC={
   play:'<polygon points="6 4 20 12 6 20 6 4"/>',pause:'<path d="M7 5v14M17 5v14"/>',
   heart:'<path d="M12 20s-7-4.4-9-9.2C1.8 7.6 3.6 4.5 6.8 4.5c1.9 0 3.4 1 5.2 3 1.8-2 3.3-3 5.2-3 3.2 0 5 3.1 3.8 6.3C19 15.6 12 20 12 20z"/>',
+  trash:'<use href="#mj-i-trash"></use>',
   album:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>',
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
   share:'<path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/>',
@@ -381,6 +382,8 @@ function openMenu(x,y,song,o){
   }else{
   items.push({ic:o.player?(isPlaying()?"pause":"play"):"play",label:o.player?(isPlaying()?"Tạm dừng":"Phát"):"Phát bài này",run:function(){if(o.player)tp();else o.row.click()}});
   if(o.heart)items.push({ic:"heart",on:o.heart.classList.contains("on"),label:o.heart.classList.contains("on")?"Bỏ khỏi yêu thích":"Thêm vào yêu thích",run:function(){o.heart.click()}});
+  var offlineKey=o.row&&o.row.dataset.offlineKey;
+  if(offlineKey&&window.MJOffline)items.push({ic:"trash",label:"Bỏ khỏi nghe offline",run:function(){MJOffline.remove(offlineKey)}});
   items.push({ic:"album",label:"Mở album chứa bài",run:function(){var a=albumFor(song);if(isOpen)closeSheet();playlist(a.title,a.sub,a.img,a.tracks)}});
   if(song.sub)items.push({ic:"user",label:"Xem nghệ sĩ: "+song.sub,run:function(){if(isOpen)closeSheet();artist(song.sub,artistKey(song.sub,song.img))}});
   items.push("hr");
@@ -394,7 +397,7 @@ function openMenu(x,y,song,o){
   items.forEach(function(it){
     if(it==="hr"){m.appendChild(document.createElement("hr"));return}
     var b=document.createElement("button");b.type="button";b.setAttribute("role","menuitem");if(it.on)b.className="on";
-    b.innerHTML='<svg viewBox="0 0 24 24">'+IC[it.ic]+'</svg><span></span>';b.querySelector("span").textContent=it.label;
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[it.ic]+'</svg><span></span>';b.querySelector("span").textContent=it.label;
     b.addEventListener("click",function(){closeMenu(false);it.run()});
     m.appendChild(b);
   });

@@ -12,13 +12,15 @@ var lists=[],hidden=[],lastFocus=null,pendingId=null,delId=null;
 
 function load(){try{var r=JSON.parse(localStorage.getItem(KEY)||"[]");lists=Array.isArray(r)?r:[]}catch(e){lists=[]}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(lists))}catch(e){}}
-function loadHidden(){try{var r=JSON.parse(localStorage.getItem(HKEY)||"[]");hidden=Array.isArray(r)?r:[]}catch(e){hidden=[]}}
+/* Giữ khoá thư viện cũ khi tên hiển thị của playlist có sẵn thêm emoji. */
+function builtinKey(name){return name==="Study Lofi 📚"?"Study Lofi":name}
+function loadHidden(){try{var r=JSON.parse(localStorage.getItem(HKEY)||"[]");hidden=Array.isArray(r)?r.map(builtinKey):[]}catch(e){hidden=[]}}
 function saveHidden(){try{localStorage.setItem(HKEY,JSON.stringify(hidden))}catch(e){}}
 function nameOf(el){var b=el.querySelector("b");return b&&b.firstChild?window.mjSourceText(b.firstChild).trim():""}
 /* các mục có sẵn trong HTML: dòng ở panel phải + ô ở trang Thư viện */
 function staticRows(){return[].slice.call(document.querySelectorAll("#rcList > .row:not([data-upl])"))}
 function staticTiles(){return[].slice.call(document.querySelectorAll("#lib-list > div:not([data-upl]):not(#plNewTile)"))}
-function isHidden(name){return hidden.indexOf(name)>-1}
+function isHidden(name){return hidden.indexOf(builtinKey(name))>-1}
 function applyHidden(){
   staticRows().forEach(function(el){el.style.display=isHidden(nameOf(el))?"none":""});
   staticTiles().forEach(function(el){
@@ -31,13 +33,14 @@ function tracksOf(pl){return pl.tracks.map(track).filter(Boolean)}
 
 function toast(m){
   var t=$("mjToast");if(!t)return;
-  t.hidden=false;t.innerHTML="<i>✓</i><span></span>";t.querySelector("span").textContent=m;
+  t.hidden=false;t.innerHTML='<i>'+mjIcon("check")+'</i><span></span>';t.querySelector("span").textContent=m;
   t.classList.remove("show");void t.offsetWidth;t.classList.add("show");
   clearTimeout(toast._t);toast._t=setTimeout(function(){t.hidden=true;t.classList.remove("show")},3100);
 }
 
 /* ---------- vẽ danh sách ---------- */
 function subOf(pl){return "Playlist · "+tracksOf(pl).length+" bài"}
+function isUserPlaylist(id){return typeof id==="string"&&id.startsWith("u")}
 function bindOpen(el,id){
   el.tabIndex=0;el.setAttribute("role","button");
   el.addEventListener("click",function(){openPL(id)});
@@ -48,11 +51,12 @@ function render(){
   var right=$("rcList"),grid=$("lib-list"),tile=$("plNewTile");
   var after=right,afterG=tile;
   lists.forEach(function(pl){
+    var userTitle=isUserPlaylist(pl.id);
     if(right){                                              /* panel phải: giống các dòng playlist có sẵn */
       var r=document.createElement("div");r.className="row";r.setAttribute("data-upl",pl.id);
       var cv=document.createElement("div");cv.className="cv im-"+pl.img;
       var n=document.createElement("div");n.className="n";
-      var b=document.createElement("b");b.textContent=pl.name;
+      var b=document.createElement("b");b.textContent=pl.name;if(userTitle)b.translate=false;
       var sp=document.createElement("span");sp.textContent=subOf(pl);
       n.appendChild(b);n.appendChild(sp);r.appendChild(cv);r.appendChild(n);
       bindOpen(r,pl.id);after.insertAdjacentElement(after===right?"afterbegin":"afterend",r);after=r;
@@ -60,7 +64,7 @@ function render(){
     if(grid&&tile){                                         /* trang Thư viện: giống ô playlist có sẵn */
       var g=document.createElement("div");g.setAttribute("data-upl",pl.id);
       var i=document.createElement("i");i.className="im-"+pl.img;
-      var b2=document.createElement("b");b2.textContent=pl.name;
+      var b2=document.createElement("b");b2.textContent=pl.name;if(userTitle)b2.translate=false;
       var s2=document.createElement("span");s2.textContent=subOf(pl);
       g.appendChild(i);g.appendChild(b2);g.appendChild(s2);
       bindOpen(g,pl.id);afterG.insertAdjacentElement("afterend",g);afterG=g;
@@ -71,13 +75,13 @@ function render(){
 
 
 /* ---------- Lưu playlist đang mở ở trang playlist (VD: MeloJam Mix) ---------- */
-function svId(title){return "sv-"+String(title).toLowerCase().replace(/\s+/g,"-")}
+function svId(title){return "sv-"+String(builtinKey(title)).toLowerCase().replace(/\s+/g,"-")}
 function isBuiltin(title){return staticRows().some(function(el){return nameOf(el)===title})}
 function isSaved(title){var id=svId(title);return lists.some(function(x){return x.id===id})}
 function toggleCurrent(){
   var title=playlistName(),cur=window._curPL||[];
   if(isBuiltin(title)){                                   /* playlist có sẵn đã xoá -> lưu lại = khôi phục */
-    hidden=hidden.filter(function(n){return n!==title});saveHidden();applyHidden();
+    hidden=hidden.filter(function(n){return n!==builtinKey(title)});saveHidden();applyHidden();
     toast("Đã lưu “"+title+"” vào thư viện");return true;
   }
   var id=svId(title);
@@ -115,12 +119,16 @@ function decorate(id){
   else if(isBuiltin(title)&&!isHidden(title)){del.hidden=false;del.dataset.id="b:"+title;if(sv)sv.hidden=true}
   else{
     del.hidden=true;del.dataset.id="";
-    if(sv){sv.hidden=false;var on=isSaved(title);sv.dataset.s=on?"1":"0";sv.textContent=on?"✓ Đã lưu vào thư viện":"Lưu vào thư viện"}
+    if(sv){sv.hidden=false;var on=isSaved(title);sv.dataset.s=on?"1":"0";mjIconText(sv,on?"check":null,on?"Đã lưu vào thư viện":"Lưu vào thư viện")}
   }
 }
 var origPlaylist=window.playlist;
 if(typeof origPlaylist==="function"){
-  window.playlist=function(){var id=pendingId;pendingId=null;var r=origPlaylist.apply(this,arguments);decorate(id);return r};
+  window.playlist=function(){
+    var id=pendingId;pendingId=null;
+    $("pl-name").translate=!isUserPlaylist(id);
+    var r=origPlaylist.apply(this,arguments);decorate(id);return r;
+  };
 }
 
 /* ---------- popup tạo playlist ---------- */
@@ -137,7 +145,7 @@ function buildSongs(){
     lb.appendChild(cb);lb.appendChild(im);lb.appendChild(sp);box.appendChild(lb);
   });
 }
-function showErr(msg){var e=$("plErr");e.textContent=msg;e.hidden=!msg;$("plName").classList.toggle("bad",!!msg&&msg.indexOf("tên")>-1)}
+function showErr(msg){var e=$("plErr");mjIconText(e,msg?"warning":null,msg);e.hidden=!msg;$("plName").classList.toggle("bad",!!msg&&msg.indexOf("tên")>-1)}
 function openCreate(){
   lastFocus=document.activeElement;
   buildSongs();$("plName").value="";showErr("");
@@ -177,7 +185,7 @@ function doDelete(){
   var pl=builtin?{name:id.slice(2)}:lists.filter(function(x){return x.id===id})[0];
   $("plDelModal").hidden=true;delId=null;
   if(!pl)return;
-  if(builtin){if(!isHidden(pl.name)){hidden.push(pl.name);saveHidden()}applyHidden()}
+  if(builtin){if(!isHidden(pl.name)){hidden.push(builtinKey(pl.name));saveHidden()}applyHidden()}
   else{lists=lists.filter(function(x){return x.id!==id});save();render()}
   if(typeof nav==="function")nav("library","list");
   toast("Đã xoá playlist “"+pl.name+"”");

@@ -40,7 +40,7 @@ function render(){
   var n=items.length,sub=n?"Lịch sử nghe gần nhất của bạn, mới nhất lên đầu.":"Những bài bạn đã nghe sẽ hiện ở đây.";
   var h='<h2>Gần đây</h2><p style="color:var(--mu);margin:-8px 0 16px;font-size:13px">'+esc(sub)+'</p>';
   if(!n){
-    h+='<div class="fav-empty"><div class="fav-ic">♪</div><b>Chưa có lịch sử nghe</b><p>Bấm nghe một bài hát, bài đó sẽ được lưu vào đây.</p><button type="button" class="btn" onclick="nav(\'genre\')">Khám phá thể loại</button></div>';
+    h+='<div class="fav-empty"><div class="fav-ic">'+mjIcon("music")+'</div><b>Chưa có lịch sử nghe</b><p>Bấm nghe một bài hát, bài đó sẽ được lưu vào đây.</p><button type="button" class="btn" onclick="nav(\'genre\')">Khám phá thể loại</button></div>';
   }else{
     var last=null,open=false;
     items.forEach(function(x){

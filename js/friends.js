@@ -13,15 +13,15 @@ function norm(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").re
 var DIR=[
  {n:"Toàn Phạm",i:"toan",h:"toanpham"},{n:"Gia To",i:"gia",h:"giato"},{n:"Minh Khuê",i:"alina",h:"minhkhue"},
  {n:"Đức Anh",i:"mac",h:"ducanh"},{n:"Hải Đăng",i:"joji",h:"haidang"},
- {n:"Bảo Ngọc",i:"sos",h:"baongoc",bio:"Nghe R&B mỗi tối trước khi ngủ 🌙",rec:[["Saturn (Gali Remix)","SZA","sos"],["Like You Do","Joji","joji"]]},
- {n:"Quốc Việt",i:"daft",h:"quocviet",bio:"Dance, house và những buổi chạy sáng 🏃",rec:[["Crescendolls","Daft Punk","daft"],["red leather","53 Thieves","t53"]]},
- {n:"Thu Hà",i:"lofi",h:"thuha",bio:"Lofi + trà đào = một buổi học hoàn hảo 🍑",rec:[["Birds Eye View","Alina Baraz","alina"],["Don’t Need To Know","Galimatias","let"]]},
- {n:"Phương Linh",i:"happier",h:"phuonglinh",bio:"Cứ vui là có nhạc, cứ có nhạc là vui ✨",rec:[["Saturn (Gali Remix)","SZA","sos"],["Crescendolls","Daft Punk","daft"]]},
- {n:"Gia Bảo",i:"texas",h:"giabao",bio:"Cầm lái, mở cửa sổ, bật playlist 🚗",rec:[["red leather","53 Thieves","t53"],["Don’t Need To Know","Galimatias","let"]]},
- {n:"Anh Thư",i:"t53",h:"anhthu",bio:"Cà phê sáng, nhạc chill, deadline chiều 😅",rec:[["Lonely","Mac Ayres","mac"],["Birds Eye View","Alina Baraz","alina"]]},
- {n:"Minh Quân",i:"cyber",h:"minhquan",bio:"Synthwave cho những đêm code muộn 🌃",rec:[["red leather","53 Thieves","t53"],["Crescendolls","Daft Punk","daft"]]},
- {n:"Ngọc Anh",i:"little",h:"ngocanh",bio:"Chiều mưa, hiên nhà và một bản nhạc buồn 🌧️",rec:[["Lonely","Mac Ayres","mac"],["Like You Do","Joji","joji"]]},
- {n:"Tuấn Kiệt",i:"super",h:"tuankiet",bio:"Làm việc cần nhịp đều, sống cần nhịp lạ 🎧",rec:[["Don’t Need To Know","Galimatias","let"],["Lonely","Mac Ayres","mac"]]}
+ {n:"Bảo Ngọc",i:"sos",h:"baongoc",bio:["Nghe R&B mỗi tối trước khi ngủ","moon"],rec:[["Saturn (Gali Remix)","SZA","sos"],["Like You Do","Joji","joji"]]},
+ {n:"Quốc Việt",i:"daft",h:"quocviet",bio:["Dance, house và những buổi chạy sáng","run"],rec:[["Crescendolls","Daft Punk","daft"],["red leather","53 Thieves","t53"]]},
+ {n:"Thu Hà",i:"lofi",h:"thuha",bio:["Lofi + trà đào = một buổi học hoàn hảo","peach"],rec:[["Birds Eye View","Alina Baraz","alina"],["Don’t Need To Know","Galimatias","let"]]},
+ {n:"Phương Linh",i:"happier",h:"phuonglinh",bio:["Cứ vui là có nhạc, cứ có nhạc là vui","sparkles"],rec:[["Saturn (Gali Remix)","SZA","sos"],["Crescendolls","Daft Punk","daft"]]},
+ {n:"Gia Bảo",i:"texas",h:"giabao",bio:["Cầm lái, mở cửa sổ, bật playlist","car"],rec:[["red leather","53 Thieves","t53"],["Don’t Need To Know","Galimatias","let"]]},
+ {n:"Anh Thư",i:"t53",h:"anhthu",bio:["Cà phê sáng, nhạc chill, deadline chiều","smile"],rec:[["Lonely","Mac Ayres","mac"],["Birds Eye View","Alina Baraz","alina"]]},
+ {n:"Minh Quân",i:"cyber",h:"minhquan",bio:["Synthwave cho những đêm code muộn","city"],rec:[["red leather","53 Thieves","t53"],["Crescendolls","Daft Punk","daft"]]},
+ {n:"Ngọc Anh",i:"little",h:"ngocanh",bio:["Chiều mưa, hiên nhà và một bản nhạc buồn","rain"],rec:[["Lonely","Mac Ayres","mac"],["Like You Do","Joji","joji"]]},
+ {n:"Tuấn Kiệt",i:"super",h:"tuankiet",bio:["Làm việc cần nhịp đều, sống cần nhịp lạ","headphones"],rec:[["Don’t Need To Know","Galimatias","let"],["Lonely","Mac Ayres","mac"]]}
 ];
 var BY={};DIR.forEach(function(u){BY[u.n]=u});
 /* bổ sung bio / bài vừa nghe cho người mới để hồ sơ (friend()) hiển thị đúng */
@@ -52,7 +52,7 @@ function rel(n){return has("friends",n)?"friend":has("incoming",n)?"incoming":ha
 /* ---------- Thông báo nhỏ ---------- */
 function toast(msg){
   var t=$("mjToast");if(!t)return;
-  t.hidden=false;t.innerHTML='<i>✓</i><span></span>';t.querySelector("span").textContent=msg;
+  t.hidden=false;t.innerHTML='<i>'+mjIcon("check")+'</i><span></span>';t.querySelector("span").textContent=msg;
   t.classList.remove("show");void t.offsetWidth;t.classList.add("show");
   clearTimeout(toast._t);toast._t=setTimeout(function(){t.hidden=true;t.classList.remove("show")},2800);
 }
@@ -83,24 +83,26 @@ function myNick(){return myUser().nick||(window.MJNick?MJNick.get():"")||""}
 function myName(){return myUser().name||""}
 function lastListen(u){var L=(window.FRIEND_RECENT&&FRIEND_RECENT[u.n])||u.rec||[];return L[0]||null}
 function btn(act,n,label,cls,extra){return '<button type="button" class="fbtn '+(cls||"")+'" data-act="'+act+'" data-n="'+esc(n)+'"'+(extra||"")+'>'+label+'</button>'}
-function followBtn(n){var on=has("following",n);return btn("follow",n,on?"✓ "+T("Đang theo dõi"):T("Theo dõi"),on?"on":"",' aria-pressed="'+on+'"')}
+function followBtn(n){var on=has("following",n);return btn("follow",n,on?mjIcon("check")+" "+T("Đang theo dõi"):T("Theo dõi"),on?"on":"",' aria-pressed="'+on+'"')}
 function actions(u){
   var r=rel(u.n),l=lastListen(u),h="";
   if(r==="friend"){
-    if(l)h+='<button type="button" class="fbtn ico play" data-act="play" data-n="'+esc(u.n)+'" aria-label="'+esc(T("Nghe bài họ vừa nghe"))+'" title="'+esc(T("Nghe bài họ vừa nghe"))+'">▶</button>';
+    if(l)h+='<button type="button" class="fbtn ico play" data-act="play" data-n="'+esc(u.n)+'" aria-label="'+esc(T("Nghe bài họ vừa nghe"))+'" title="'+esc(T("Nghe bài họ vừa nghe"))+'">'+mjIcon("play")+'</button>';
     h+=followBtn(u.n);
-    h+=armed===u.n?btn("unfriend",u.n,T("Xác nhận huỷ?"),"danger"):btn("unfriend",u.n,T("Bạn bè")+" ✓","ghost");
+    h+=armed===u.n?btn("unfriend",u.n,T("Xác nhận huỷ?"),"danger"):btn("unfriend",u.n,T("Bạn bè")+" "+mjIcon("check"),"ghost");
   }else if(r==="incoming"){
     h+=btn("accept",u.n,T("Chấp nhận"),"pri")+btn("decline",u.n,T("Từ chối"),"ghost");
   }else if(r==="sent"){
     h+=btn("cancel",u.n,T("Đã gửi lời mời")+" · "+T("Huỷ"),"ghost")+followBtn(u.n);
   }else{
-    h+=btn("add",u.n,"＋ "+T("Kết bạn"),"pri")+followBtn(u.n);
+    h+=btn("add",u.n,mjIcon("plus")+" "+T("Kết bạn"),"pri")+followBtn(u.n);
   }
   return h;
 }
 function person(u){
-  var l=canSee(u.n)?lastListen(u):null,sub=l?T("Vừa nghe")+": "+esc(l[0])+" · "+esc(l[1]):esc(u.bio||T("Bạn bè trên MeloJam"));
+  var l=canSee(u.n)?lastListen(u):null,sub=esc(T("Bạn bè trên MeloJam"));
+  if(l)sub=T("Vừa nghe")+": "+esc(l[0])+" · "+esc(l[1]);
+  else if(u.bio)sub=esc(u.bio[0])+" "+mjIcon(u.bio[1]);
   var tag=rel(u.n)==="incoming"?'<span class="ftag">'+T("Muốn kết bạn")+'</span>':"";
   return '<div class="fcard" data-n="'+esc(u.n)+'">'+
     '<div class="fmain" role="button" tabindex="0" aria-label="'+esc(T("Xem hồ sơ của {n}",{n:u.n}))+'" data-open="'+esc(u.n)+'">'+
@@ -108,8 +110,8 @@ function person(u){
       '<div class="fn"><b>'+esc(u.n)+tag+'</b><small>@'+esc(u.h)+'</small><span>'+sub+'</span></div>'+
     '</div><div class="facts">'+actions(u)+'</div></div>';
 }
-function empty(emoji,title,text,cta){
-  return '<div class="fempty"><div class="fe-em" aria-hidden="true">'+emoji+'</div><h3>'+title+'</h3><p>'+text+'</p>'+(cta||"")+'</div>';
+function empty(icon,title,text,cta){
+  return '<div class="fempty"><div class="fe-em" aria-hidden="true">'+mjIcon(icon)+'</div><h3>'+title+'</h3><p>'+text+'</p>'+(cta||"")+'</div>';
 }
 function sect(title,list,cls){
   return '<h4 class="fsec">'+title+' <span>'+list.length+'</span></h4><div class="'+(cls||"flist-in")+'">'+list.map(function(n){return person(BY[n])}).join("")+'</div>';
@@ -121,7 +123,7 @@ function tabs(){
     return '<button type="button" role="tab" class="ftab'+(tab===t[0]&&!query?' on':'')+'" data-tab="'+t[0]+'" aria-selected="'+(tab===t[0]&&!query)+'">'+t[1]+c+'</button>';
   }).join("");
 }
-function inviteBtn(){return '<button type="button" class="fbtn pri" data-act="invite">🔗 '+T("Mời bạn qua liên kết")+'</button>'}
+function inviteBtn(){return '<button type="button" class="fbtn pri" data-act="invite">'+mjIcon("link")+' '+T("Mời bạn qua liên kết")+'</button>'}
 function body(){
   var q=norm(query);
   if(q){
@@ -129,25 +131,25 @@ function body(){
     var me=myNick(),meMatch=me&&(norm(me).indexOf(q)>-1||norm(myName()).indexOf(q)>-1);
     var selfCard=meMatch?'<div class="fcard fself"><div class="fmain"><div class="fav im-av"></div><div class="fn"><b><span translate="no">'+esc(myName())+'</span><span class="ftag">'+T("Bạn")+'</span></b><small>@'+esc(me)+'</small><span>'+T("Đây là tên người dùng của bạn")+'</span></div></div></div>':"";
     if(!res.length&&selfCard)return '<h4 class="fsec">'+T("Kết quả cho “{q}”",{q:esc(query.trim())})+' <span>1</span></h4><div class="flist-in">'+selfCard+'</div>';
-    if(!res.length)return empty("🔍",T("Không tìm thấy “{q}”",{q:esc(query.trim())}),T("Kiểm tra lại chính tả hoặc thử tìm bằng @tên người dùng. Bạn cũng có thể mời họ tham gia MeloJam."),inviteBtn());
+    if(!res.length)return empty("search",T("Không tìm thấy “{q}”",{q:esc(query.trim())}),T("Kiểm tra lại chính tả hoặc thử tìm bằng @tên người dùng. Bạn cũng có thể mời họ tham gia MeloJam."),inviteBtn());
     return '<h4 class="fsec">'+T("Kết quả cho “{q}”",{q:esc(query.trim())})+' <span>'+(res.length+(selfCard?1:0))+'</span></h4><div class="flist-in">'+selfCard+res.map(person.bind(null)).join("")+'</div>';
   }
   if(tab==="friends"){
-    if(!st.friends.length)return empty("👋",T("Chưa có bạn bè nào"),T("Tìm theo tên ở ô phía trên hoặc xem gợi ý trong mục Khám phá."),'<button type="button" class="fbtn pri" data-tab="discover">'+T("Khám phá mọi người")+'</button>');
+    if(!st.friends.length)return empty("wave",T("Chưa có bạn bè nào"),T("Tìm theo tên ở ô phía trên hoặc xem gợi ý trong mục Khám phá."),'<button type="button" class="fbtn pri" data-tab="discover">'+T("Khám phá mọi người")+'</button>');
     return '<div class="flist-in">'+st.friends.map(function(n){return person(BY[n])}).join("")+'</div>';
   }
   if(tab==="requests"){
     var h="";
     if(st.incoming.length)h+=sect(T("Lời mời kết bạn"),st.incoming);
     if(st.sent.length)h+=sect(T("Đã gửi"),st.sent);
-    return h||empty("📭",T("Không có lời mời nào"),T("Khi ai đó gửi lời mời kết bạn, bạn sẽ thấy ở đây."));
+    return h||empty("inbox",T("Không có lời mời nào"),T("Khi ai đó gửi lời mời kết bạn, bạn sẽ thấy ở đây."));
   }
   if(tab==="discover"){
     var d=DIR.filter(function(u){return !has("friends",u.n)});
-    if(!d.length)return empty("🎉",T("Bạn đã kết bạn với tất cả!"),T("Hãy mời thêm bạn bè qua liên kết."),inviteBtn());
+    if(!d.length)return empty("confetti",T("Bạn đã kết bạn với tất cả!"),T("Hãy mời thêm bạn bè qua liên kết."),inviteBtn());
     return '<h4 class="fsec">'+T("Có thể bạn biết")+' <span>'+d.length+'</span></h4><div class="fgrid">'+d.map(function(u){return person(u)}).join("")+'</div>';
   }
-  if(!st.following.length)return empty("🎧",T("Bạn chưa theo dõi ai"),T("Theo dõi để xem họ đang nghe gì, không cần là bạn bè."),'<button type="button" class="fbtn pri" data-tab="discover">'+T("Khám phá mọi người")+'</button>');
+  if(!st.following.length)return empty("headphones",T("Bạn chưa theo dõi ai"),T("Theo dõi để xem họ đang nghe gì, không cần là bạn bè."),'<button type="button" class="fbtn pri" data-tab="discover">'+T("Khám phá mọi người")+'</button>');
   return '<div class="flist-in">'+st.following.map(function(n){return person(BY[n])}).join("")+'</div>';
 }
 function render(){
@@ -167,10 +169,10 @@ if(meBox)meBox.addEventListener("click",function(e){
 });
 document.addEventListener("mj:user",function(){render()});   /* đổi nickname/tên ở Tài khoản → cập nhật ngay */
 var inp=$("fSearch");if(inp){inp.placeholder=T("Tìm theo tên hoặc @tên");inp.setAttribute("aria-label",inp.placeholder)}
-  var ci=$("fInvite");if(ci)ci.innerHTML='<span aria-hidden="true">🔗</span> <b>'+T("Mời bạn")+'</b>';
+  var ci=$("fInvite");if(ci){ci.innerHTML=mjIcon("link")+' <b>'+T("Mời bạn")+'</b>';ci.setAttribute("aria-label",T("Mời bạn"))}
   var cl=$("fClear");if(cl){cl.hidden=!query;cl.setAttribute("aria-label",T("Xoá tìm kiếm"))}
   var mn=myNick();document.querySelectorAll("#fMe .js-nick").forEach(function(n){n.textContent=mn?"@"+mn:""});
-  var fm=$("fMe");if(fm){fm.hidden=!mn;fm.querySelector("small").textContent=T("Tên người dùng của bạn");var bs=fm.querySelectorAll("[data-me]");if(bs[0])bs[0].textContent=T("Sao chép");if(bs[1]){var LK=window.MJNick?MJNick.lock(myUser()):{locked:false};bs[1].textContent=LK.locked?"🔒 "+T("Đổi lại sau {d} ngày",{d:LK.days}):T("Đổi tên")}}
+  var fm=$("fMe");if(fm){fm.hidden=!mn;fm.querySelector("small").textContent=T("Tên người dùng của bạn");var bs=fm.querySelectorAll("[data-me]");if(bs[0])bs[0].textContent=T("Sao chép");if(bs[1]){var LK=window.MJNick?MJNick.lock(myUser()):{locked:false};mjIconText(bs[1],LK.locked?"lock":null,LK.locked?T("Đổi lại sau {d} ngày",{d:LK.days}):T("Đổi tên"))}}
   tabs();box.innerHTML=body();syncSide();syncBadge();
   box.classList.toggle("fanim",animIn);animIn=false;
   if(popBtn){var pb=box.querySelector('[data-act="'+popBtn[0]+'"][data-n="'+popBtn[1]+'"]');popBtn=null;if(pb)pb.classList.add("pop")}
@@ -263,7 +265,7 @@ syncHead();
 /* ---------- Hồ sơ một người: nội dung hiển thị theo quan hệ ---------- */
 var curProfile=null;
 function allTracks(n){return (window.FRIEND_RECENT&&FRIEND_RECENT[n])||(BY[n]&&BY[n].rec)||[]}
-function lockRow(icon,text){return '<div class="flock"><span aria-hidden="true">'+icon+'</span><p>'+text+'</p></div>'}
+function lockRow(icon,text){return '<div class="flock"><span aria-hidden="true">'+mjIcon(icon)+'</span><p>'+text+'</p></div>'}
 function decorate(n){
   var u=BY[n],view=$("view-artist");if(!u||!view)return;
   curProfile=n;
@@ -275,13 +277,13 @@ function decorate(n){
     chip='<div class="fnow">'+(np?'<span class="eq" aria-hidden="true"><s></s><s></s><s></s></span><div><b>'+T("Đang nghe")+": "+esc(np[0])+' · '+esc(np[1])+'</b><small>@'+esc(u.h)+' · '+T("{k} bài nghe gần đây",{k:all.length})+'</small></div>':'<div><b>@'+esc(u.h)+'</b></div>')+'</div>';
     title=T("Đã nghe gần đây");html=all.map(row).join("");
   }else if(has("following",n)){
-    chip='<span class="fchip">👀 '+T("Chỉ xem được bài vừa nghe")+'</span>';
+    chip='<span class="fchip">'+mjIcon("eye")+' '+T("Chỉ xem được bài vừa nghe")+'</span>';
     title=T("Vừa nghe");
-    html=(all[0]?row(all[0]):"")+(all.length>1?lockRow("🔒",T("Kết bạn với {n} để xem thêm {k} bài đã nghe",{n:esc(n),k:all.length-1})):"");
+    html=(all[0]?row(all[0]):"")+(all.length>1?lockRow("lock",T("Kết bạn với {n} để xem thêm {k} bài đã nghe",{n:esc(n),k:all.length-1})):"");
   }else{
-    chip='<span class="fchip">🔒 '+T("Chưa xem được hoạt động nghe")+'</span>';
+    chip='<span class="fchip">'+mjIcon("lock")+' '+T("Chưa xem được hoạt động nghe")+'</span>';
     title=T("Hoạt động nghe");
-    html=lockRow("🔒",T("Theo dõi {n} để xem họ đang nghe gì, hoặc kết bạn để xem đầy đủ.",{n:esc(n)}));
+    html=lockRow("lock",T("Theo dõi {n} để xem họ đang nghe gì, hoặc kết bạn để xem đầy đủ.",{n:esc(n)}));
   }
   var hd=$("fhandle");
   if(!hd){hd=document.createElement("div");hd.id="fhandle";hd.className="fhandle";var h1=$("art-name");h1.parentNode.insertBefore(hd,h1.nextSibling)}

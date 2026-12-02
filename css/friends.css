@@ -6,11 +6,12 @@
 
 /* ô tìm kiếm */
 .fsearch{position:relative;display:flex;align-items:center;margin-bottom:14px}
-.fsearch svg{position:absolute;left:16px;width:18px;height:18px;fill:none;stroke:var(--mu);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.fsearch > svg{position:absolute;left:16px;width:18px;height:18px;fill:none;stroke:var(--mu);stroke-width:2;stroke-linecap:round;pointer-events:none}
 .fsearch input{width:100%;height:48px;border:1.5px solid var(--line);border-radius:99px;background:var(--card);color:var(--tx);font:inherit;font-size:15px;padding:0 46px 0 44px;outline:0;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
 .fsearch input::-webkit-search-cancel-button{display:none}
 .fsearch input:focus{border-color:var(--pr);box-shadow:0 0 0 4px rgba(47,146,247,.14)}
 .fsearch #fClear{position:absolute;right:8px;width:32px;height:32px;border:0;border-radius:50%;background:var(--soft);color:var(--tx2);cursor:pointer;font-size:14px;line-height:1}
+.fsearch #fClear:not([hidden]){display:grid;place-items:center;padding:0}
 
 /* tab */
 .ftabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 16px;padding:0 0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -18,7 +19,7 @@
 .ftab{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--tx2);border-radius:99px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
 .ftab.on{background:var(--pr);border-color:var(--pr);color:#fff}
 .fcnt{font-style:normal;font-size:11.5px;font-weight:700;min-width:20px;height:20px;padding:0 6px;border-radius:99px;display:inline-grid;place-items:center;background:var(--soft);color:var(--tx2)}
-.ftab.on .fcnt{background:rgba(255,255,255,.28);color:#fff}
+.ftab.on .fcnt:not(.hot){background:rgba(255,255,255,.28);color:#fff}
 .fcnt.hot{background:var(--red);color:#fff}
 
 /* tiêu đề nhóm */
@@ -159,8 +160,8 @@
   #fInvite:hover{transform:translateY(-1px)}
 }
 .fsearch input{transition:border-color .2s,box-shadow .25s,transform .2s}
-.fsearch:focus-within svg{stroke:var(--pr)}
-.fsearch svg{transition:stroke .2s}
+.fsearch:focus-within > svg{stroke:var(--pr)}
+.fsearch > svg{transition:stroke .2s}
 @media(prefers-reduced-motion:reduce){
   .fanim .fcard,.fanim .fempty,.fanim .fsec,.fbtn.pop,.fcnt.hot,.fr-h .fr-badge,.fripple{animation:none!important}
   .fbtn:hover,.fcard:hover,.fcard:hover .fav,.fr-h .fr-add:hover{transform:none!important}

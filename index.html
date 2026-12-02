@@ -43,8 +43,78 @@
 <link rel="stylesheet" href="css/friends.css">
 <link rel="stylesheet" href="css/pw-toggle.css">
 <link rel="stylesheet" href="css/social-login.css">
+<link rel="stylesheet" href="css/icons.css">
 </head>
 <body class="guest">
+<svg class="mj-icon-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="mj-i-apple" viewBox="0 0 24 24"><path d="M12 8c-1.5-2.4-4.8-2.5-6.7-.5-2 2.1-1.4 6.6.5 10 1 1.8 2.4 3.5 4.1 3 1.6-.5 2.6-.5 4.2 0 1.7.5 3.1-1.2 4.1-3 1.9-3.4 2.5-7.9.5-10C16.8 5.5 13.5 5.6 12 8Zm0 0c0-2.6 1.4-4.4 4-5"/></symbol>
+  <symbol id="mj-i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0v4l2 3H4l2-3V9Zm4 10a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="mj-i-books" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="4.5" height="15" rx="1"/><rect x="8" y="6" width="4.5" height="13.5" rx="1"/><path d="m13 6 4-1.4 4.1 13-4 1.4L13 6ZM4 15h8.5"/></symbol>
+  <symbol id="mj-i-briefcase" viewBox="0 0 24 24"><rect x="3.5" y="7" width="17" height="13" rx="2"/><path d="M8.5 7V5a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v2M4 12l8 2 8-2m-8 1v3"/></symbol>
+  <symbol id="mj-i-camera" viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="mj-i-car" viewBox="0 0 24 24"><path d="m5 10 1.7-5h10.6l1.7 5m-14 8v2m14-2v2"/><rect x="3" y="10" width="18" height="8" rx="2"/><path d="M7 14h1m8 0h1"/></symbol>
+  <symbol id="mj-i-card" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 14.5h4"/></symbol>
+  <symbol id="mj-i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+  <symbol id="mj-i-chevron-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="mj-i-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="mj-i-city" viewBox="0 0 24 24"><path d="M3 21h18m-16 0V9h5v12m0 0V4h6v17m0 0v-9h3v9M7.5 12v1m0 3v1M13 7v1m0 3v1m0 3v1"/></symbol>
+  <symbol id="mj-i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="mj-i-coffee" viewBox="0 0 24 24"><path d="M4 9h13v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Zm13 1h2a2 2 0 0 1 0 4h-2M3 21h17M8 3v3m4-3v3"/></symbol>
+  <symbol id="mj-i-confetti" viewBox="0 0 24 24"><path d="m4 20 4-12 8 8-12 4Zm2-5 3 3m0-7 5 5m2-6 4-2m-6-1 1-4m3 10 3 1M9 4l1 1m9-2 1 1"/></symbol>
+  <symbol id="mj-i-couch" viewBox="0 0 24 24"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M5 18v2m14-2v2"/><path d="M6 14v-2a2 2 0 0 0-4 0v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-4 0v2H6Z"/></symbol>
+  <symbol id="mj-i-crown" viewBox="0 0 24 24"><path d="m3 7 5 4 4-6 4 6 5-4-2 10H5L3 7Zm3 13h12"/></symbol>
+  <symbol id="mj-i-dance" viewBox="0 0 24 24"><circle cx="14" cy="4.5" r="1.8"/><path d="m5 6 4 1 3 3 3 1 4-4m-7 3-3 5h7l-3-5m-3 5-3 5m7-5 3 3 2 2"/></symbol>
+  <symbol id="mj-i-diamond" viewBox="0 0 24 24"><path d="M7 4h10l4 6-9 10-9-10 4-6Zm-4 6h18m-12 0 3 10 3-10m-6 0 1-6m5 6-1-6"/></symbol>
+  <symbol id="mj-i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="1.7"/><path d="M7 12a5 5 0 0 1 5-5m5 5a5 5 0 0 1-5 5"/></symbol>
+  <symbol id="mj-i-download" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M5 17v3h14v-3"/></symbol>
+  <symbol id="mj-i-dumbbell" viewBox="0 0 24 24"><path d="M8 12h8M5 8h3v8H5zm11 0h3v8h-3zM3 10v4m18-4v4"/></symbol>
+  <symbol id="mj-i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.4-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.4 5.5-9.5 5.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.3"/></symbol>
+  <symbol id="mj-i-flame" viewBox="0 0 24 24"><path d="M12 3c2.2 4.3 2.4 6.1 1.5 8.3 1.8-.5 2.8-1.6 3.3-3.3 2.1 2 3.1 4.2 3.1 6.3a7.9 7.9 0 0 1-15.8 0c0-2.5 1.2-4.5 3.2-6.1-.2 2 .3 3.4 1.3 4C8 8.8 9.6 5.8 12 3Z"/><path d="M12 20c-1.8 0-3-1.2-3-2.8 0-1.6 1.1-2.8 3-4.5 1.9 1.7 3 2.9 3 4.5 0 1.6-1.2 2.8-3 2.8Z"/></symbol>
+  <symbol id="mj-i-food-box" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M13 6v12m0-6h8"/><circle cx="8" cy="12" r="2"/></symbol>
+  <symbol id="mj-i-graduation" viewBox="0 0 24 24"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5 2.5 9ZM6 11v4c3 3 9 3 12 0v-4m3.5-2v6"/></symbol>
+  <symbol id="mj-i-headphones" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="4" y="12.5" width="4" height="6" rx="1.5"/><rect x="16" y="12.5" width="4" height="6" rx="1.5"/></symbol>
+  <symbol id="mj-i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9.2C1.8 7.6 3.6 4.5 6.8 4.5c1.9 0 3.4 1 5.2 3 1.8-2 3.3-3 5.2-3 3.2 0 5 3.1 3.8 6.3C19 15.6 12 20 12 20z"/></symbol>
+  <symbol id="mj-i-hearts" viewBox="0 0 24 24"><path d="M11 20s-7.5-4.1-7.5-8A3.5 3.5 0 0 1 10 10c2.4-3.5 6.5-1.8 6.5 1.7 0 3.6-5.5 8.3-5.5 8.3ZM13 6c.6-2.5 3.4-3.3 4.7-.8 1.5-2 4.2-.7 3.8 1.6-.2 1.4-1.5 2.7-3 4"/></symbol>
+  <symbol id="mj-i-history" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1.8 6.4M4 6v5h5m3-3v4l3 2"/></symbol>
+  <symbol id="mj-i-inbox" viewBox="0 0 24 24"><path d="m3 13 3-7h12l3 7v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5Zm0 0h5l2 2h4l2-2h5"/></symbol>
+  <symbol id="mj-i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+  <symbol id="mj-i-keys" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v7m4-7v7m4-7v7M9 15v4m6-4v4"/></symbol>
+  <symbol id="mj-i-laptop" viewBox="0 0 24 24"><path d="M5 16V6a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v10M3 16h18l1 3H2l1-3Z"/></symbol>
+  <symbol id="mj-i-link" viewBox="0 0 24 24"><path d="m10 8 2.7-2.7a4.2 4.2 0 0 1 6 6L16 14m-2 2-2.7 2.7a4.2 4.2 0 0 1-6-6L8 10m1 5 6-6"/></symbol>
+  <symbol id="mj-i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2"/></symbol>
+  <symbol id="mj-i-log-out" viewBox="0 0 24 24"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5m4-12 4 4-4 4M8 12h10"/></symbol>
+  <symbol id="mj-i-microphone" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11v1a6 6 0 0 0 12 0v-1m-6 7v3m-3 0h6"/></symbol>
+  <symbol id="mj-i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="mj-i-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+  <symbol id="mj-i-noodles" viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0Zm5 8h8M6 4l11 5M9 2l9 5m-9 2v3m3-2v2"/></symbol>
+  <symbol id="mj-i-peach" viewBox="0 0 24 24"><path d="M12 8c-3.8-4.1-9-.8-9 4 0 4.4 4.5 7.5 9 8.5 4.5-1 9-4.1 9-8.5 0-4.8-5.2-8.1-9-4Zm0 0c0-2.7 1.8-4.5 5.5-4.5M12 9c-2.5 3.4-2.5 7 0 10.8"/></symbol>
+  <symbol id="mj-i-pencil" viewBox="0 0 24 24"><path d="m4 16 11-11a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20l-5 1 1-5Zm9-9 4 4M4 16l4 4"/></symbol>
+  <symbol id="mj-i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17.5h2"/></symbol>
+  <symbol id="mj-i-plane" viewBox="0 0 24 24"><path d="m3 12 7 1 7-9c1.4-1.7 4 .4 2.5 2.2L13 14l1 7-2 1-2.5-6.5L3 14v-2Z"/></symbol>
+  <symbol id="mj-i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+  <symbol id="mj-i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="mj-i-rain" viewBox="0 0 24 24"><path d="M7 15H5a3 3 0 0 1 0-6 5.5 5.5 0 0 1 10.5-1.8A4 4 0 1 1 18 15h-3m-6 2-1 3m5-3-1 3m5-3-1 3"/></symbol>
+  <symbol id="mj-i-refund" viewBox="0 0 24 24"><path d="M9 6 4 11l5 5m-5-5h10a5 5 0 0 1 0 10h-3"/></symbol>
+  <symbol id="mj-i-run" viewBox="0 0 24 24"><circle cx="15.5" cy="4.5" r="2"/><path d="m6 10 4-2 3 2 2 3h4m-6-3-3 5 4 2-1 4m-3-6-3 4H3"/></symbol>
+  <symbol id="mj-i-sad" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 10h.01m7 0h.01M9 16a3.5 3.5 0 0 1 6 0"/></symbol>
+  <symbol id="mj-i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5"/></symbol>
+  <symbol id="mj-i-settings" viewBox="0 0 24 24"><path d="m10 3-.5 2.5-2 .9-2.2-1.1-2 3.4 2 1.6-.1 2.4-1.9 1.5 2 3.5 2.3-1.1 2 .9.4 2.5h4l.5-2.5 2-.9 2.2 1.1 2-3.5-2-1.5v-2.4l2-1.6-2-3.4-2.2 1.1-2-.9L14 3h-4Z"/><circle cx="12" cy="11.5" r="3"/></symbol>
+  <symbol id="mj-i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.3 2.8 7.7 7 10 4.2-2.3 7-5.7 7-10V6l-7-3Zm-3 9 2 2 4-4"/></symbol>
+  <symbol id="mj-i-shirt" viewBox="0 0 24 24"><path d="m8 4-5 3-1 4 4 2 1-2v9h10v-9l1 2 4-2-1-4-5-3a4 4 0 0 1-8 0Z"/></symbol>
+  <symbol id="mj-i-signal" viewBox="0 0 24 24"><path d="M4 20v-3m5 3v-6m5 6V10m5 10V5"/></symbol>
+  <symbol id="mj-i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 10h.01m7 0h.01M8 14a4.5 4.5 0 0 0 8 0"/></symbol>
+  <symbol id="mj-i-sneaker" viewBox="0 0 24 24"><path d="M3 17v-5c2.5.6 4.3-.8 5-4l3 1 3 5 5 1c1.4.3 2 1 2 2v2H3v-2Zm0 0h18m-10-5 2-1m0 3 2-1"/></symbol>
+  <symbol id="mj-i-sparkles" viewBox="0 0 24 24"><path d="m11 3 1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8L11 3Zm7 12v6m-3-3h6M5 17v3m-1.5-1.5h3"/></symbol>
+  <symbol id="mj-i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.2.9-4.5 4.4 1.1 6.1-5.5-2.9L6.5 20l1.1-6.1-4.5-4.4 6.2-.9L12 3Z"/></symbol>
+  <symbol id="mj-i-suitcase" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M9 7V5h6v2M8 8v10m8-10v10M7 19v2m10-2v2"/></symbol>
+  <symbol id="mj-i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+  <symbol id="mj-i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5m4-5v5"/></symbol>
+  <symbol id="mj-i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
+  <symbol id="mj-i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.6a3.5 3.5 0 0 1 0 6.8m2 3c2.2.6 3.5 2.4 3.5 5.6"/></symbol>
+  <symbol id="mj-i-volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3V9Zm13 0a4 4 0 0 1 0 6m2.5-9a8 8 0 0 1 0 12"/></symbol>
+  <symbol id="mj-i-warning" viewBox="0 0 24 24"><path d="M11 4.5a1.1 1.1 0 0 1 2 0l8 14a1 1 0 0 1-.9 1.5H3.9A1 1 0 0 1 3 18.5l8-14ZM12 9v4m0 3h.01"/></symbol>
+  <symbol id="mj-i-wave" viewBox="0 0 24 24"><path d="m8 13-2-3a1.3 1.3 0 0 0-2.1 1.5l3.7 5.7a6.7 6.7 0 0 0 11.7-6.4l-2.7-4.3a1.2 1.2 0 0 0-2 1.3l1.8 3-3.5-5.6a1.2 1.2 0 0 0-2 1.3l2.4 4-3.8-5.9a1.2 1.2 0 0 0-2 1.3l3.1 5L8.5 8a1.2 1.2 0 0 0-2 1.3L8 13Zm-5 3a9 9 0 0 0 4 4M19 4a9 9 0 0 1 3 4"/></symbol>
+</svg>
 <div id="landing" role="document">
   <header class="lp-nav">
     <div class="lp-wrap">
@@ -94,7 +164,7 @@
     </div>
   </section>
 
-  <div class="lp-marq" aria-hidden="true"><div class="lp-track"><span class="lp-pill">🎓 Học tập</span><span class="lp-pill">💼 Làm việc</span><span class="lp-pill">🏃 Tập luyện</span><span class="lp-pill">🚗 Lái xe</span><span class="lp-pill">🛋️ Nghỉ ngơi</span><span class="lp-pill">🌧️ Chiều mưa</span><span class="lp-pill">😢 Buồn</span><span class="lp-pill">😄 Vui vẻ</span><span class="lp-pill">🎉 Party</span><span class="lp-pill">☕ Cà phê</span><span class="lp-pill">💞 Lãng mạn</span><span class="lp-pill">🧳 Du lịch</span><span class="lp-pill">🎧 Lofi</span><span class="lp-pill">🌃 Synthwave</span><span class="lp-pill">💃 EDM / Dance</span><span class="lp-pill">🎤 Alternative</span><span class="lp-pill">🎹 R&amp;B / Soul</span><span class="lp-pill">🎓 Học tập</span><span class="lp-pill">💼 Làm việc</span><span class="lp-pill">🏃 Tập luyện</span><span class="lp-pill">🚗 Lái xe</span><span class="lp-pill">🛋️ Nghỉ ngơi</span><span class="lp-pill">🌧️ Chiều mưa</span><span class="lp-pill">😢 Buồn</span><span class="lp-pill">😄 Vui vẻ</span><span class="lp-pill">🎉 Party</span><span class="lp-pill">☕ Cà phê</span><span class="lp-pill">💞 Lãng mạn</span><span class="lp-pill">🧳 Du lịch</span><span class="lp-pill">🎧 Lofi</span><span class="lp-pill">🌃 Synthwave</span><span class="lp-pill">💃 EDM / Dance</span><span class="lp-pill">🎤 Alternative</span><span class="lp-pill">🎹 R&amp;B / Soul</span></div></div>
+  <div class="lp-marq" aria-hidden="true"><div class="lp-track"><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-graduation"></use></svg> Học tập</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-briefcase"></use></svg> Làm việc</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-run"></use></svg> Tập luyện</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-car"></use></svg> Lái xe</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-couch"></use></svg> Nghỉ ngơi</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-rain"></use></svg> Chiều mưa</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-sad"></use></svg> Buồn</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-smile"></use></svg> Vui vẻ</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-confetti"></use></svg> Party</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-coffee"></use></svg> Cà phê</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-hearts"></use></svg> Lãng mạn</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-suitcase"></use></svg> Du lịch</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-headphones"></use></svg> Lofi</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-city"></use></svg> Synthwave</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-dance"></use></svg> EDM / Dance</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-microphone"></use></svg> Alternative</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-keys"></use></svg> R&amp;B / Soul</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-graduation"></use></svg> Học tập</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-briefcase"></use></svg> Làm việc</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-run"></use></svg> Tập luyện</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-car"></use></svg> Lái xe</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-couch"></use></svg> Nghỉ ngơi</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-rain"></use></svg> Chiều mưa</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-sad"></use></svg> Buồn</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-smile"></use></svg> Vui vẻ</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-confetti"></use></svg> Party</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-coffee"></use></svg> Cà phê</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-hearts"></use></svg> Lãng mạn</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-suitcase"></use></svg> Du lịch</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-headphones"></use></svg> Lofi</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-city"></use></svg> Synthwave</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-dance"></use></svg> EDM / Dance</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-microphone"></use></svg> Alternative</span><span class="lp-pill"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-keys"></use></svg> R&amp;B / Soul</span></div></div>
 
   <section class="lp-sec" id="lp-feat">
     <div class="lp-wrap lp-feat">
@@ -103,10 +173,10 @@
         <p class="sub">Từ gợi ý thông minh đến thư viện cá nhân, mọi thứ đều xoay quanh việc bạn đang làm.</p>
       </div>
       <div class="lp-feat-list">
-        <div class="lp-f"><span class="ic">🎯</span><div><h3>Gợi ý theo ngữ cảnh</h3><p>Chọn hoàn cảnh, thêm một dòng mô tả nếu muốn, MeloJam đưa ra playlist kèm lý do vì sao hợp với bạn.</p></div></div>
-        <div class="lp-f"><span class="ic">📚</span><div><h3>Thư viện của riêng bạn</h3><p>Lưu album và playlist, đánh dấu bài yêu thích, xem lại những gì vừa nghe ở mục Gần đây.</p></div></div>
-        <div class="lp-f"><span class="ic">👥</span><div><h3>Nghe cùng bạn bè</h3><p>Xem bạn bè đang nghe gì và ghé qua hồ sơ nghệ sĩ họ yêu thích.</p></div></div>
-        <div class="lp-f"><span class="ic">📱</span><div><h3>Dùng trên mọi màn hình</h3><p>Giao diện tự co giãn từ điện thoại, máy tính bảng đến máy tính để bàn.</p></div></div>
+        <div class="lp-f"><span class="ic"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-target"></use></svg></span><div><h3>Gợi ý theo ngữ cảnh</h3><p>Chọn hoàn cảnh, thêm một dòng mô tả nếu muốn, MeloJam đưa ra playlist kèm lý do vì sao hợp với bạn.</p></div></div>
+        <div class="lp-f"><span class="ic"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-books"></use></svg></span><div><h3>Thư viện của riêng bạn</h3><p>Lưu album và playlist, đánh dấu bài yêu thích, xem lại những gì vừa nghe ở mục Gần đây.</p></div></div>
+        <div class="lp-f"><span class="ic"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-users"></use></svg></span><div><h3>Nghe cùng bạn bè</h3><p>Xem bạn bè đang nghe gì và ghé qua hồ sơ nghệ sĩ họ yêu thích.</p></div></div>
+        <div class="lp-f"><span class="ic"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-phone"></use></svg></span><div><h3>Dùng trên mọi màn hình</h3><p>Giao diện tự co giãn từ điện thoại, máy tính bảng đến máy tính để bàn.</p></div></div>
       </div>
     </div>
   </section>
@@ -115,7 +185,7 @@
     <div class="lp-wrap">
       <h2>Hoàn cảnh nào cũng có nhạc</h2>
       <p class="sub">Bấm vào một hoàn cảnh để xem thử gợi ý ngay ở đầu trang.</p>
-      <div class="lp-ctxgrid"><button type="button" class="lp-ctx im-lofi" onclick="lpPick('Học tập',true)"><span class="em" aria-hidden="true">🎓</span><b>Học tập</b><span class="d">Nhịp chậm, ít lời</span></button><button type="button" class="lp-ctx im-super" onclick="lpPick('Làm việc',true)"><span class="em" aria-hidden="true">💼</span><b>Làm việc</b><span class="d">Đều và nhẹ, không phân tâm</span></button><button type="button" class="lp-ctx im-cyber" onclick="lpPick('Tập luyện',true)"><span class="em" aria-hidden="true">🏃</span><b>Tập luyện</b><span class="d">Bass mạnh, nhịp nhanh</span></button><button type="button" class="lp-ctx im-texas" onclick="lpPick('Lái xe',true)"><span class="em" aria-hidden="true">🚗</span><b>Lái xe</b><span class="d">Êm tai trên đường dài</span></button><button type="button" class="lp-ctx im-happier" onclick="lpPick('Nghỉ ngơi',true)"><span class="em" aria-hidden="true">🛋️</span><b>Nghỉ ngơi</b><span class="d">Giọng hát êm, thả lỏng</span></button><button type="button" class="lp-ctx im-sos" onclick="lpPick('Chiều mưa',true)"><span class="em" aria-hidden="true">🌧️</span><b>Chiều mưa</b><span class="d">Ấm và trầm lắng</span></button><button type="button" class="lp-ctx im-mac" onclick="lpPick('Buồn',true)"><span class="em" aria-hidden="true">😢</span><b>Buồn</b><span class="d">Trầm lắng, thấm từng câu</span></button><button type="button" class="lp-ctx im-happier" onclick="lpPick('Vui vẻ',true)"><span class="em" aria-hidden="true">😄</span><b>Vui vẻ</b><span class="d">Tươi sáng, đầy năng lượng</span></button><button type="button" class="lp-ctx im-cyber" onclick="lpPick('Party',true)"><span class="em" aria-hidden="true">🎉</span><b>Party</b><span class="d">Bass dày, nhún nhảy cả đêm</span></button><button type="button" class="lp-ctx im-lofi" onclick="lpPick('Cà phê',true)"><span class="em" aria-hidden="true">☕</span><b>Cà phê</b><span class="d">Nhẹ nhàng cho quán quen</span></button><button type="button" class="lp-ctx im-alina" onclick="lpPick('Lãng mạn',true)"><span class="em" aria-hidden="true">💞</span><b>Lãng mạn</b><span class="d">Ngọt ngào cho hai người</span></button><button type="button" class="lp-ctx im-texas" onclick="lpPick('Du lịch',true)"><span class="em" aria-hidden="true">🧳</span><b>Du lịch</b><span class="d">Đường xa, trời rộng</span></button></div>
+      <div class="lp-ctxgrid"><button type="button" class="lp-ctx im-lofi" onclick="lpPick('Học tập',true)"><span class="em" aria-hidden="true"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-graduation"></use></svg></span><b>Học tập</b><span class="d">Nhịp chậm, ít lời</span></button><button type="button" class="lp-ctx im-super" onclick="lpPick('Làm việc',true)"><span class="em" aria-hidden="true"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-briefcase"></use></svg></span><b>Làm việc</b><span class="d">Đều và nhẹ, không phân tâm</span></button><button type="button" class="lp-ctx im-cyber" onclick="lpPick('Tập luyện',true)"><span class="em" aria-hidden="true"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-run"></use></svg></span><b>Tập luyện</b><span class="d">Bass mạnh, nhịp nhanh</span></button><button type="button" class="lp-ctx im-texas" onclick="lpPick('Lái xe',true)"><span class="em" aria-hidden="true"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-car"></use></svg></span><b>Lái xe</b><span class="d">Êm tai trên đường dài</span></button><button type="button" class="lp-ctx im-happier" onclick="lpPick('Nghỉ ngơi',true)"><span class="em" aria-hidden="true"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-couch"></use></svg></span><b>Nghỉ ngơi</b><span class="d">Giọng hát êm, thả lỏng</span></button><button type="button" class="lp-ctx im-sos" onclick="lpPick('Chiều mưa',true)"><span class="em" aria-hidden="true"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-rain"></use></svg></span><b>Chiều mưa</b><span class="d">Ấm và trầm lắng</span></button><button type="button" class="lp-ctx im-mac" onclick="lpPick('Buồn',true)"><span class="em" aria-hidden="true"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-sad"></use></svg></span><b>Buồn</b><span class="d">Trầm lắng, thấm từng câu</span></button><button type="button" class="lp-ctx im-happier" onclick="lpPick('Vui vẻ',true)"><span class="em" aria-hidden="true"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-smile"></use></svg></span><b>Vui vẻ</b><span class="d">Tươi sáng, đầy năng lượng</span></button><button type="button" class="lp-ctx im-cyber" onclick="lpPick('Party',true)"><span class="em" aria-hidden="true"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-confetti"></use></svg></span><b>Party</b><span class="d">Bass dày, nhún nhảy cả đêm</span></button><button type="button" class="lp-ctx im-lofi" onclick="lpPick('Cà phê',true)"><span class="em" aria-hidden="true"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-coffee"></use></svg></span><b>Cà phê</b><span class="d">Nhẹ nhàng cho quán quen</span></button><button type="button" class="lp-ctx im-alina" onclick="lpPick('Lãng mạn',true)"><span class="em" aria-hidden="true"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-hearts"></use></svg></span><b>Lãng mạn</b><span class="d">Ngọt ngào cho hai người</span></button><button type="button" class="lp-ctx im-texas" onclick="lpPick('Du lịch',true)"><span class="em" aria-hidden="true"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-suitcase"></use></svg></span><b>Du lịch</b><span class="d">Đường xa, trời rộng</span></button></div>
       <div class="lp-res lp-ctxres" id="lpCtxRes" hidden aria-live="polite"></div>
     </div>
   </section>
@@ -151,13 +221,13 @@
         <div class="lp-plan">
           <h3>Miễn phí</h3>
           <div class="price">0đ<span>/tháng</span></div>
-          <ul><li>✔ Nghe nhạc có quảng cáo</li><li>✔ Gợi ý theo ngữ cảnh đầy đủ</li><li class="no">✘ Tải bài hát nghe offline</li><li class="no">✘ Âm thanh chất lượng cao (320kbps)</li></ul>
+          <ul><li><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg> Nghe nhạc có quảng cáo</li><li><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg> Gợi ý theo ngữ cảnh đầy đủ</li><li class="no"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-close"></use></svg><span class="mj-sr-only">Không bao gồm</span> Tải bài hát nghe offline</li><li class="no"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-close"></use></svg><span class="mj-sr-only">Không bao gồm</span> Âm thanh chất lượng cao (320kbps)</li></ul>
           <button type="button" class="lp-btn out" onclick="openAuth('register')">Đăng ký miễn phí</button>
         </div>
         <div class="lp-plan pro">
           <h3>Premium hàng tháng</h3>
           <div class="price">49.000đ<span>/tháng</span></div>
-          <ul><li>✔ Không quảng cáo</li><li>✔ Gợi ý theo ngữ cảnh đầy đủ</li><li>✔ Nghe offline</li><li>✔ Âm thanh chất lượng cao (320kbps)</li></ul>
+          <ul><li><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg> Không quảng cáo</li><li><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg> Gợi ý theo ngữ cảnh đầy đủ</li><li><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg> Nghe offline</li><li><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg> Âm thanh chất lượng cao (320kbps)</li></ul>
           <button type="button" class="lp-btn" onclick="openAuth('register')">Đăng ký và nâng cấp</button>
         </div>
         <div class="lp-plan pro yr">
@@ -165,7 +235,7 @@
           <h3>Premium hàng năm</h3>
           <div class="price">39.200đ<span>/tháng</span></div>
           <div class="lp-bill">Thanh toán 470.400đ/năm</div>
-          <ul><li>✔ Không quảng cáo</li><li>✔ Gợi ý theo ngữ cảnh đầy đủ</li><li>✔ Nghe offline</li><li>✔ Âm thanh chất lượng cao (320kbps)</li><li>✔ Tiết kiệm 117.600đ mỗi năm</li></ul>
+          <ul><li><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg> Không quảng cáo</li><li><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg> Gợi ý theo ngữ cảnh đầy đủ</li><li><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg> Nghe offline</li><li><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg> Âm thanh chất lượng cao (320kbps)</li><li><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg> Tiết kiệm 117.600đ mỗi năm</li></ul>
           <button type="button" class="lp-btn" onclick="openAuth('register')">Đăng ký và nâng cấp</button>
         </div>
       </div>
@@ -232,7 +302,7 @@
 <div class="modalbg" id="authModal" hidden onclick="if(event.target===this)closeAuth()">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
     <div id="authMain">
-      <div class="modalhd"><h3 id="authTitle">Đăng nhập</h3><span class="mclose" role="button" tabindex="0" aria-label="Đóng" onclick="closeAuth()" onkeydown="if(event.key==='Enter')closeAuth()">✕</span></div>
+      <div class="modalhd"><h3 id="authTitle">Đăng nhập</h3><span class="mclose" role="button" tabindex="0" aria-label="Đóng" onclick="closeAuth()" onkeydown="if(event.key==='Enter')closeAuth()"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-close"></use></svg></span></div>
       <div class="authtabs" id="authTabs" data-mode="login" role="tablist">
         <button type="button" role="tab" id="atLogin" class="on" onclick="authMode('login')">Đăng nhập</button>
         <button type="button" role="tab" id="atReg" onclick="authMode('register')">Đăng ký</button>
@@ -254,7 +324,7 @@
       </div>
       <p class="authsw" id="authSw"></p>
       <form id="socForm" class="socform" hidden onsubmit="return false" novalidate>
-        <button type="button" class="soc-back" id="socBack">‹ Quay lại</button>
+        <button type="button" class="soc-back" id="socBack"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-chevron-left"></use></svg> Quay lại</button>
         <h4 id="socTitle"></h4>
         <p class="soc-note">Bản demo chưa kết nối máy chủ nên không mở cửa sổ đăng nhập thật. Nhập thông tin tài khoản để mô phỏng.</p>
         <div class="field"><label for="sName">Họ và tên</label><input id="sName" autocomplete="name" placeholder="VD: Nguyễn Văn A"><div class="ferr" id="sEName" role="alert"></div></div>
@@ -264,7 +334,7 @@
       </form>
     </div>
     <div id="authOk" class="authok" hidden>
-      <div class="successIcon">✓
+      <div class="successIcon"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg>
         <span class="confetti" style="--a:0deg;--c:#2f92f7"></span><span class="confetti" style="--a:45deg;--c:#f59e0b"></span>
         <span class="confetti" style="--a:90deg;--c:#e5393b"></span><span class="confetti" style="--a:135deg;--c:#34d399"></span>
         <span class="confetti" style="--a:180deg;--c:#2f92f7"></span><span class="confetti" style="--a:225deg;--c:#f59e0b"></span>
@@ -280,22 +350,22 @@
 <div class="mj-toast" id="mjToast" role="status" aria-live="polite" hidden></div>
 <div class="modalbg" id="welcomeModal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="wlTitle">
-    <div class="wl-em" aria-hidden="true">🎧</div>
+    <div class="wl-em" aria-hidden="true"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-headphones"></use></svg></div>
     <h3 id="wlTitle">Bạn thường nghe nhạc trong hoàn cảnh nào?</h3>
     <p class="wl-sub">Chọn một hoặc nhiều hoàn cảnh, MeloJam sẽ ưu tiên gợi ý nhạc phù hợp cho bạn. Bạn có thể đổi lại bất cứ lúc nào trong Tài khoản.</p>
     <div class="wl-grid" id="wlGrid">
-      <button type="button" class="wl-opt" data-c="Học tập" aria-pressed="false"><span>📚</span>Học tập</button>
-      <button type="button" class="wl-opt" data-c="Làm việc" aria-pressed="false"><span>💻</span>Làm việc</button>
-      <button type="button" class="wl-opt" data-c="Tập luyện" aria-pressed="false"><span>🏃</span>Tập luyện</button>
-      <button type="button" class="wl-opt" data-c="Lái xe" aria-pressed="false"><span>🚗</span>Lái xe</button>
-      <button type="button" class="wl-opt" data-c="Nghỉ ngơi" aria-pressed="false"><span>🌙</span>Nghỉ ngơi</button>
-      <button type="button" class="wl-opt" data-c="Chiều mưa" aria-pressed="false"><span>🌧️</span>Chiều mưa</button>
-      <button type="button" class="wl-opt" data-c="Buồn" aria-pressed="false"><span>😢</span>Buồn</button>
-      <button type="button" class="wl-opt" data-c="Vui vẻ" aria-pressed="false"><span>😄</span>Vui vẻ</button>
-      <button type="button" class="wl-opt" data-c="Party" aria-pressed="false"><span>🎉</span>Party</button>
-      <button type="button" class="wl-opt" data-c="Cà phê" aria-pressed="false"><span>☕</span>Cà phê</button>
-      <button type="button" class="wl-opt" data-c="Lãng mạn" aria-pressed="false"><span>💞</span>Lãng mạn</button>
-      <button type="button" class="wl-opt" data-c="Du lịch" aria-pressed="false"><span>🧳</span>Du lịch</button>
+      <button type="button" class="wl-opt" data-c="Học tập" aria-pressed="false"><span><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-books"></use></svg></span>Học tập</button>
+      <button type="button" class="wl-opt" data-c="Làm việc" aria-pressed="false"><span><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-laptop"></use></svg></span>Làm việc</button>
+      <button type="button" class="wl-opt" data-c="Tập luyện" aria-pressed="false"><span><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-run"></use></svg></span>Tập luyện</button>
+      <button type="button" class="wl-opt" data-c="Lái xe" aria-pressed="false"><span><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-car"></use></svg></span>Lái xe</button>
+      <button type="button" class="wl-opt" data-c="Nghỉ ngơi" aria-pressed="false"><span><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-moon"></use></svg></span>Nghỉ ngơi</button>
+      <button type="button" class="wl-opt" data-c="Chiều mưa" aria-pressed="false"><span><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-rain"></use></svg></span>Chiều mưa</button>
+      <button type="button" class="wl-opt" data-c="Buồn" aria-pressed="false"><span><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-sad"></use></svg></span>Buồn</button>
+      <button type="button" class="wl-opt" data-c="Vui vẻ" aria-pressed="false"><span><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-smile"></use></svg></span>Vui vẻ</button>
+      <button type="button" class="wl-opt" data-c="Party" aria-pressed="false"><span><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-confetti"></use></svg></span>Party</button>
+      <button type="button" class="wl-opt" data-c="Cà phê" aria-pressed="false"><span><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-coffee"></use></svg></span>Cà phê</button>
+      <button type="button" class="wl-opt" data-c="Lãng mạn" aria-pressed="false"><span><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-hearts"></use></svg></span>Lãng mạn</button>
+      <button type="button" class="wl-opt" data-c="Du lịch" aria-pressed="false"><span><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-suitcase"></use></svg></span>Du lịch</button>
     </div>
     <div class="wl-hint" id="wlHint" aria-live="polite"></div>
     <div class="row2">
@@ -314,7 +384,7 @@
 </div>
 <div class="modalbg" id="logoutModal" hidden onclick="if(event.target===this)closeLogout()">
   <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="loTitle" style="text-align:center;max-width:360px">
-    <div class="loic" aria-hidden="true">🚪</div>
+    <div class="loic" aria-hidden="true"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-log-out"></use></svg></div>
     <h3 id="loTitle" style="margin:12px 0 6px">Thoát tài khoản?</h3>
     <p style="margin:0 0 18px;color:var(--mu);font-size:14px;line-height:1.5">Bạn sẽ quay về trang giới thiệu và nhạc đang phát sẽ dừng lại.</p>
     <div class="row2">
@@ -325,7 +395,7 @@
 </div>
 <div class="modalbg" id="clearHistModal" hidden>
   <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="chTitle" style="text-align:center;max-width:360px">
-    <div class="loic" aria-hidden="true">🕘</div>
+    <div class="loic" aria-hidden="true"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-history"></use></svg></div>
     <h3 id="chTitle" style="margin:12px 0 6px">Xoá lịch sử nghe?</h3>
     <p style="margin:0 0 18px;color:var(--mu);font-size:14px;line-height:1.5">Toàn bộ các bài trong mục “Gần đây” sẽ bị xoá và không thể khôi phục.</p>
     <div class="row2">
@@ -355,7 +425,7 @@
 </div>
 <div class="modalbg" id="plDelModal" hidden>
   <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="pdTitle" style="text-align:center;max-width:360px">
-    <div class="loic" aria-hidden="true">🗑️</div>
+    <div class="loic" aria-hidden="true"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-trash"></use></svg></div>
     <h3 id="pdTitle" style="margin:12px 0 6px">Xoá playlist?</h3>
     <p id="pdText" style="margin:0 0 18px;color:var(--mu);font-size:14px;line-height:1.5"></p>
     <div class="row2">
@@ -384,7 +454,7 @@
 </div>
 <div class="modalbg" id="cancelPlanModal" hidden onclick="if(event.target===this)closeCancelPlan()">
   <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="cpTitle" style="text-align:center;max-width:440px">
-    <div class="loic" aria-hidden="true">👑</div>
+    <div class="loic" aria-hidden="true"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-crown"></use></svg></div>
     <h3 id="cpTitle" style="margin:12px 0 6px">Chuyển về gói Miễn phí?</h3>
     <p style="margin:0 0 18px;color:var(--mu);font-size:14px;line-height:1.5">Bạn sẽ mất các quyền lợi Premium như nghe không quảng cáo, nghe offline và chất lượng 320kbps.</p>
     <div class="row2">
@@ -403,24 +473,24 @@
     </div>
     <span class="t on" id="tab-nhac" hidden></span>
     <span class="sp sp0"></span>
-    <div class="search" onclick="document.getElementById('gsearch').focus()">🔍<input id="gsearch" aria-label="Tìm kiếm" placeholder="Bạn muốn phát nhạc gì?" autocomplete="off" oninput="doSearch(this.value)" onfocus="openSearch()"></div>
+    <div class="search" onclick="document.getElementById('gsearch').focus()"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-search"></use></svg><input id="gsearch" aria-label="Tìm kiếm" placeholder="Bạn muốn phát nhạc gì?" autocomplete="off" oninput="doSearch(this.value)" onfocus="openSearch()"></div>
     <span class="sp"></span>
-    <span class="bell rtoggle" role="button" aria-label="Thư viện và đang phát" title="Thư viện / đang phát" onclick="toggleRight(event)">🎵</span>
+    <span class="bell rtoggle" role="button" aria-label="Thư viện và đang phát" title="Thư viện / đang phát" onclick="toggleRight(event)"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-music"></use></svg></span>
     <div class="top-actions">
-      <button type="button" class="cta" id="premiumCta" title="Nâng cấp Premium" aria-label="Nâng cấp Premium" onclick="nav('premium')">★ <span class="ctat">Nâng cấp </span>Premium</button>
+      <button type="button" class="cta" id="premiumCta" title="Nâng cấp Premium" aria-label="Nâng cấp Premium" onclick="nav('premium')"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-star"></use></svg> <span class="ctat">Nâng cấp </span>Premium</button>
       <div class="bellwrap">
-        <span class="bell" role="button" aria-label="Thông báo" onclick="toggleNotif(event)" title="Thông báo">🔔<i class="notifdot" id="notifdot"></i></span>
+        <span class="bell" role="button" aria-label="Thông báo" onclick="toggleNotif(event)" title="Thông báo"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-bell"></use></svg><i class="notifdot" id="notifdot"></i></span>
         <div class="notifpanel" id="notifpanel" hidden onclick="event.stopPropagation()">
           <h5>Thông báo</h5>
-          <div class="nitem" onclick="nav('suggest');closeNotif()"><i>🎯</i><div><b>Gợi ý ngữ cảnh mới</b><span>Trời mưa — thử ngay playlist "Chiều mưa"</span></div></div>
-          <div class="nitem" onclick="playlist('Study Lofi','Danh sách nhạc','lofi',[['Birds Eye View','Alina Baraz','alina'],['Don’t Need To Know','Galimatias','let'],['Lonely','Mac Ayres','mac']]);closeNotif()"><i>📚</i><div><b>Study Lofi vừa cập nhật</b><span>Vừa thêm 3 bài hát mới</span></div></div>
-          <div class="nitem" onclick="friend('Gia To','gia');closeNotif()"><i>👤</i><div><b>Gia To vừa nghe Like You Do</b><span>2 giờ trước</span></div></div>
+          <div class="nitem" onclick="nav('suggest');closeNotif()"><i><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-target"></use></svg></i><div><b>Gợi ý ngữ cảnh mới</b><span>Trời mưa — thử ngay playlist "Chiều mưa"</span></div></div>
+          <div class="nitem" onclick="playlist('Study Lofi 📚','Danh sách nhạc','lofi',[['Birds Eye View','Alina Baraz','alina'],['Don’t Need To Know','Galimatias','let'],['Lonely','Mac Ayres','mac']]);closeNotif()"><i><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-books"></use></svg></i><div><b>Study Lofi vừa cập nhật</b><span>Vừa thêm 3 bài hát mới</span></div></div>
+          <div class="nitem" onclick="friend('Gia To','gia');closeNotif()"><i><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-user"></use></svg></i><div><b>Gia To vừa nghe Like You Do</b><span>2 giờ trước</span></div></div>
         </div>
       </div>
     </div>
     <div class="top-account">
       <details class="top-prefs" open>
-        <summary aria-label="Ngôn ngữ và giao diện" title="Ngôn ngữ và giao diện"><span aria-hidden="true">⚙︎</span></summary>
+        <summary aria-label="Ngôn ngữ và giao diện" title="Ngôn ngữ và giao diện"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-settings"></use></svg></summary>
         <div class="top-prefs-panel">
           <div class="mj-lang" role="group" aria-label="Ngôn ngữ">
             <button type="button" data-lang="vi" aria-label="Tiếng Việt" title="Tiếng Việt" aria-pressed="true">VI</button>
@@ -483,9 +553,9 @@
     <h6 class="fr-h" id="frHead">
       <button type="button" class="fr-link" onclick="nav('friends')" aria-label="Mở trang Bạn bè">
         <svg class="side-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.6a3.5 3.5 0 0 1 0 6.8m2 3c2.2.6 3.5 2.4 3.5 5.6"/></svg>
-        <span>BẠN BÈ</span><i class="fr-badge" id="frBadge" hidden></i><em aria-hidden="true">›</em>
+        <span>BẠN BÈ</span><i class="fr-badge" id="frBadge" hidden></i><em aria-hidden="true"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-chevron-right"></use></svg></em>
       </button>
-      <button type="button" class="fr-add" id="frAdd" title="Thêm bạn" aria-label="Thêm bạn">+</button>
+      <button type="button" class="fr-add" id="frAdd" title="Thêm bạn" aria-label="Thêm bạn"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-plus"></use></svg></button>
     </h6>
     <div class="fr" onclick="friend('Toàn Phạm','toan')" style="cursor:pointer"><i class="im-toan"></i>Toàn Phạm</div>
     <div class="fr" onclick="friend('Gia To','gia')" style="cursor:pointer"><i class="im-gia"></i>Gia To</div>
@@ -501,10 +571,10 @@
       <section class="box herobanner" onclick="playlist('MeloJam Mix','Tuyển chọn của MeloJam','daft',[['Crescendolls','Daft Punk','daft'],['Saturn (Gali Remix)','SZA','sos'],['Don’t Need To Know','Galimatias','let'],['red leather','53 Thieves','t53'],['Lonely','Mac Ayres','mac'],['Birds Eye View','Alina Baraz','alina'],['Like You Do','Joji','joji']])">
         <div class="hbart im-daft"></div>
         <div class="hbtx">
-          <span class="hbtag">🔥 Đang thịnh hành</span>
+          <span class="hbtag"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-flame"></use></svg> Đang thịnh hành</span>
           <h3>MeloJam Mix</h3>
           <p>7 bài hát · Được nghe nhiều nhất tuần này</p>
-          <button class="btn" onclick="event.stopPropagation();playlist('MeloJam Mix','Tuyển chọn của MeloJam','daft',[['Crescendolls','Daft Punk','daft'],['Saturn (Gali Remix)','SZA','sos'],['Don’t Need To Know','Galimatias','let'],['red leather','53 Thieves','t53'],['Lonely','Mac Ayres','mac'],['Birds Eye View','Alina Baraz','alina'],['Like You Do','Joji','joji']]);playlistPlay()">▶ Nghe ngay</button>
+          <button class="btn" onclick="event.stopPropagation();playlist('MeloJam Mix','Tuyển chọn của MeloJam','daft',[['Crescendolls','Daft Punk','daft'],['Saturn (Gali Remix)','SZA','sos'],['Don’t Need To Know','Galimatias','let'],['red leather','53 Thieves','t53'],['Lonely','Mac Ayres','mac'],['Birds Eye View','Alina Baraz','alina'],['Like You Do','Joji','joji']]);playlistPlay()"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-play"></use></svg> Nghe ngay</button>
         </div>
       </section>
       <section class="box"><h3>Top Nghệ sĩ</h3><div class="ar">
@@ -528,16 +598,16 @@
     </section>
 
     <section class="view" id="view-search">
-      <div class="crumb" onclick="nav('home')">‹ <b>Trang chủ</b></div>
+      <div class="crumb" onclick="nav('home')"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-chevron-left"></use></svg> <b>Trang chủ</b></div>
       <h2>Tìm kiếm</h2>
       <div id="search-results"><p style="color:var(--mu);font-size:13px">Nhập tên bài hát, nghệ sĩ hoặc playlist để tìm kiếm.</p></div>
     </section>
 
     <section class="view" id="view-suggest">
-      <div class="crumb" onclick="nav('home')">‹ <b>Trang chủ</b></div>
+      <div class="crumb" onclick="nav('home')"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-chevron-left"></use></svg> <b>Trang chủ</b></div>
       <h2>Gợi ý phát nhạc theo ngữ cảnh</h2>
       <section class="hero">
-        <h3>🎯 Gợi ý phát nhạc theo ngữ cảnh</h3>
+        <h3><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-target"></use></svg> Gợi ý phát nhạc theo ngữ cảnh</h3>
         <p>Chọn đúng hoàn cảnh bạn đang ở, hệ thống gợi ý playlist phù hợp ngay.</p>
         <div class="lbl">Bạn đang ở hoàn cảnh nào?</div>
         <div class="chips" id="ctxs"></div>
@@ -550,20 +620,24 @@
     </section>
 
     <section class="view" id="view-genre">
-      <div class="crumb" onclick="nav('home')">‹ <b>Trang chủ</b> / Thể loại</div>
+      <div class="crumb" onclick="nav('home')"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-chevron-left"></use></svg> <b>Trang chủ</b> / Thể loại</div>
       <h2>Thể loại</h2>
       <div class="ggrid">
-        <div class="gtile genre-lofi-study" onclick="genre('Lofi / Study')">Lofi / Study</div>
-        <div class="gtile genre-rnb-soul" onclick="genre('R&B / Soul')">R&amp;B / Soul</div>
-        <div class="gtile genre-edm-dance" onclick="genre('EDM / Dance')">EDM / Dance</div>
-        <div class="gtile genre-synthwave" onclick="genre('Synthwave')">Synthwave</div>
-        <div class="gtile genre-pop" onclick="genre('Pop')">Pop</div>
-        <div class="gtile genre-alternative" onclick="genre('Alternative')">Alternative</div>
+        <button type="button" class="gtile genre-lofi-study" onclick="genre('Lofi / Study')">Lofi / Study</button>
+        <button type="button" class="gtile genre-rnb-soul" onclick="genre('R&B / Soul')">R&amp;B / Soul</button>
+        <button type="button" class="gtile genre-edm-dance" onclick="genre('EDM / Dance')">EDM / Dance</button>
+        <button type="button" class="gtile genre-synthwave" onclick="genre('Synthwave')">Synthwave</button>
+        <button type="button" class="gtile genre-pop" onclick="genre('Pop')">Pop</button>
+        <button type="button" class="gtile genre-alternative" onclick="genre('Alternative')">Alternative</button>
+        <button type="button" class="gtile im-genre-neo-soul" onclick="genre('Neo-Soul')">Neo-Soul</button>
+        <button type="button" class="gtile im-genre-french-house" onclick="genre('French House')">French House</button>
+        <button type="button" class="gtile im-genre-indie-pop" onclick="genre('Indie Pop')">Indie Pop</button>
+        <button type="button" class="gtile im-genre-downtempo" onclick="genre('Downtempo')">Downtempo</button>
       </div>
     </section>
 
     <section class="view" id="view-artists">
-      <div class="crumb" onclick="nav('home')">‹ <b>Trang chủ</b> / Nghệ sĩ</div>
+      <div class="crumb" onclick="nav('home')"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-chevron-left"></use></svg> <b>Trang chủ</b> / Nghệ sĩ</div>
       <h2>Nghệ sĩ</h2>
       <div class="agrid">
         <div onclick="artist('Joji','joji')"><i class="im-joji"></i><b>Joji</b></div>
@@ -576,26 +650,26 @@
     </section>
 
     <section class="view" id="view-artist">
-      <div class="crumb" id="art-crumb" onclick="nav('artists')">‹ <b>Nghệ sĩ</b></div>
+      <div class="crumb" id="art-crumb" onclick="nav('artists')"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-chevron-left"></use></svg> <b>Nghệ sĩ</b></div>
       <div class="hd"><i class="rnd" id="art-img"></i><div><h1 id="art-name"></h1><p id="art-sub">2.4 triệu người nghe hàng tháng</p></div></div>
       <section class="box"><h3 id="art-box-title">Bài hát nổi bật</h3><div id="art-tracks"></div></section>
     </section>
 
     <section class="view" id="view-playlist">
-      <div class="crumb" onclick="nav('home')">‹ <b>Trang chủ</b></div>
+      <div class="crumb" onclick="nav('home')"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-chevron-left"></use></svg> <b>Trang chủ</b></div>
       <div class="hd"><i id="pl-img"></i><div><h1 id="pl-name"></h1><p id="pl-sub"></p></div></div>
       <section class="box"><h3>Danh sách bài hát</h3><div id="pl-tracks"></div>
-        <div class="acts"><button class="btn" onclick="playlistPlay()">▶ Phát tất cả</button><button class="btn o" id="pl-save" onclick="savePlaylistBtn(this)">Lưu vào thư viện</button></div>
+        <div class="acts"><button class="btn" onclick="playlistPlay()"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-play"></use></svg> Phát tất cả</button><button class="btn o" id="pl-save" onclick="savePlaylistBtn(this)">Lưu vào thư viện</button></div>
       </section>
     </section>
 
     <section class="view" id="view-library">
-      <div class="crumb" onclick="nav('home')">‹ <b>Trang chủ</b> / Album</div>
+      <div class="crumb" onclick="nav('home')"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-chevron-left"></use></svg> <b>Trang chủ</b> / Album</div>
       <h2>Thư viện</h2>
       <div class="tabs2"><span class="on" id="tabA" onclick="libTab('list')">Danh sách nhạc</span><span id="tabB" onclick="libTab('artist')">Nghệ sĩ</span><i class="tabind" id="tabInd"></i></div>
       <div class="pgrid" id="lib-list">
         <div class="pl-new" id="plNewTile" role="button" tabindex="0" aria-label="Tạo playlist mới"><i>+</i><b>Tạo playlist</b><span>Thêm mới</span></div>
-        <div onclick="playlist('Study Lofi','Danh sách nhạc','lofi',[['Birds Eye View','Alina Baraz','alina'],['Don’t Need To Know','Galimatias','let'],['Lonely','Mac Ayres','mac']])"><i class="im-lofi"></i><b>Study Lofi 📚</b><span>Playlist</span></div>
+        <div onclick="playlist('Study Lofi 📚','Danh sách nhạc','lofi',[['Birds Eye View','Alina Baraz','alina'],['Don’t Need To Know','Galimatias','let'],['Lonely','Mac Ayres','mac']])"><i class="im-lofi"></i><b>Study Lofi 📚</b><span>Playlist</span></div>
         <div onclick="playlist('Chạy bộ sáng','Danh sách nhạc','little',[['Crescendolls','Daft Punk','daft'],['red leather','53 Thieves','t53'],['Saturn (Gali Remix)','SZA','sos']])"><i class="im-little"></i><b>Chạy bộ sáng</b><span>Playlist</span></div>
         <div onclick="playlist('Đêm mưa thư giãn','Danh sách nhạc','texas',[['Lonely','Mac Ayres','mac'],['Like You Do','Joji','joji'],['Birds Eye View','Alina Baraz','alina']])"><i class="im-texas"></i><b>Đêm mưa thư giãn</b><span>Playlist</span></div>
         <div onclick="playlist('MeloJam Mix','Tuyển chọn của MeloJam','daft',[['Crescendolls','Daft Punk','daft'],['Saturn (Gali Remix)','SZA','sos'],['Don’t Need To Know','Galimatias','let'],['red leather','53 Thieves','t53'],['Lonely','Mac Ayres','mac'],['Birds Eye View','Alina Baraz','alina'],['Like You Do','Joji','joji']])"><i class="im-daft"></i><b>MeloJam Mix</b><span>Tuyển chọn · MeloJam</span></div>
@@ -613,11 +687,11 @@
     </section>
 
     <section class="view" id="view-premium">
-      <div class="crumb" onclick="nav('home')">‹ <b>Trang chủ</b></div>
+      <div class="crumb" onclick="nav('home')"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-chevron-left"></use></svg> <b>Trang chủ</b></div>
       <h2>MeloJam Premium</h2>
       <div id="premiumChoose">
       <section class="hero" style="text-align:center">
-        <h3 style="font-size:20px;margin:0">★ Nghe nhạc không giới hạn, không quảng cáo</h3>
+        <h3 style="font-size:20px;margin:0"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-star"></use></svg> Nghe nhạc không giới hạn, không quảng cáo</h3>
         <p style="margin:6px 0 0;color:var(--mu)">Chất lượng âm thanh cao hơn, nghe offline và gợi ý theo ngữ cảnh cá nhân hoá không giới hạn.</p>
       </section>
 
@@ -627,11 +701,11 @@
           <h3>Miễn phí</h3>
           <div class="price">0đ<span>/tháng</span></div>
           <ul class="feat">
-            <li>✔ Nghe nhạc có quảng cáo</li>
-            <li>✔ Gợi ý theo ngữ cảnh đầy đủ</li>
-            <li class="no">✘ Tải bài hát nghe offline</li>
-            <li class="no">✘ Chất lượng âm thanh cao (320kbps, Free: 128kbps)</li>
-            <li class="no">✘ Bỏ qua bài hát không giới hạn</li>
+            <li><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg> Nghe nhạc có quảng cáo</li>
+            <li><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg> Gợi ý theo ngữ cảnh đầy đủ</li>
+            <li class="no"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-close"></use></svg><span class="mj-sr-only">Không bao gồm</span> Tải bài hát nghe offline</li>
+            <li class="no"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-close"></use></svg><span class="mj-sr-only">Không bao gồm</span> Chất lượng âm thanh cao (320kbps, Free: 128kbps)</li>
+            <li class="no"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-close"></use></svg><span class="mj-sr-only">Không bao gồm</span> Bỏ qua bài hát không giới hạn</li>
           </ul>
           <button class="btn o" id="freePlanBtn" disabled>Gói hiện tại</button>
         </section>
@@ -640,11 +714,11 @@
           <h3>Premium hàng tháng</h3>
           <div class="price" id="premiumPrice">49.000đ<span>/tháng</span></div>
           <ul class="feat">
-            <li>✔ Nghe nhạc hoàn toàn không quảng cáo</li>
-            <li>✔ Gợi ý theo ngữ cảnh đầy đủ</li>
-            <li>✔ Nghe offline không giới hạn</li>
-            <li>✔ Chất lượng âm thanh cao (320kbps)</li>
-            <li>✔ Bỏ qua bài hát không giới hạn</li>
+            <li><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg> Nghe nhạc hoàn toàn không quảng cáo</li>
+            <li><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg> Gợi ý theo ngữ cảnh đầy đủ</li>
+            <li><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg> Nghe offline không giới hạn</li>
+            <li><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg> Chất lượng âm thanh cao (320kbps)</li>
+            <li><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg> Bỏ qua bài hát không giới hạn</li>
           </ul>
           <button class="btn" id="proPlanBtn" onclick="billingPeriod='month';openPay()">Nâng cấp ngay</button>
         </section>
@@ -654,12 +728,12 @@
           <div class="price">39.200đ<span>/tháng</span></div>
           <div class="bill">Thanh toán 470.400đ/năm</div>
           <ul class="feat">
-            <li>✔ Nghe nhạc hoàn toàn không quảng cáo</li>
-            <li>✔ Gợi ý theo ngữ cảnh đầy đủ</li>
-            <li>✔ Nghe offline không giới hạn</li>
-            <li>✔ Chất lượng âm thanh cao (320kbps)</li>
-            <li>✔ Bỏ qua bài hát không giới hạn</li>
-            <li>✔ Tiết kiệm 117.600đ mỗi năm</li>
+            <li><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg> Nghe nhạc hoàn toàn không quảng cáo</li>
+            <li><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg> Gợi ý theo ngữ cảnh đầy đủ</li>
+            <li><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg> Nghe offline không giới hạn</li>
+            <li><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg> Chất lượng âm thanh cao (320kbps)</li>
+            <li><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg> Bỏ qua bài hát không giới hạn</li>
+            <li><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg> Tiết kiệm 117.600đ mỗi năm</li>
           </ul>
           <button class="btn" id="proYearBtn" onclick="billingPeriod='year';openPay()">Nâng cấp gói năm</button>
         </section>
@@ -671,7 +745,7 @@
           <div>
             <span class="pbadge">ĐANG DÙNG</span>
             <h3 id="paName">Premium · Hàng tháng</h3>
-            <p class="psub">Cảm ơn bạn đã đồng hành cùng MeloJam 🎉</p>
+            <p class="psub">Cảm ơn bạn đã đồng hành cùng MeloJam <svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-confetti"></use></svg></p>
           </div>
           <div class="pprice"><b id="paPrice">49.000đ/tháng</b><small>Đã thanh toán</small></div>
         </div>
@@ -688,11 +762,11 @@
           <div class="pcol">
             <h4>Quyền lợi của bạn</h4>
             <ul>
-              <li>Nghe nhạc hoàn toàn không quảng cáo</li>
-              <li>Gợi ý theo ngữ cảnh đầy đủ</li>
-              <li>Nghe offline không giới hạn</li>
-              <li>Chất lượng âm thanh cao (320kbps)</li>
-              <li>Bỏ qua bài hát không giới hạn</li>
+              <li><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg> Nghe nhạc hoàn toàn không quảng cáo</li>
+              <li><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg> Gợi ý theo ngữ cảnh đầy đủ</li>
+              <li><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg> Nghe offline không giới hạn</li>
+              <li><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg> Chất lượng âm thanh cao (320kbps)</li>
+              <li><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg> Bỏ qua bài hát không giới hạn</li>
             </ul>
           </div>
           <div class="pcol">
@@ -716,36 +790,36 @@
         <div class="acct-head">
           <i class="im-av"></i>
           <div><b>Sweeties</b><small>sweeties@melojam.app</small><small class="js-nick nickline"></small></div>
-          <span class="edit" onclick="nav('acc-info')" title="Chỉnh sửa hồ sơ">✎</span>
+          <span class="edit" onclick="nav('acc-info')" title="Chỉnh sửa hồ sơ"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-pencil"></use></svg></span>
         </div>
-        <div class="opt" onclick="nav('acc-info')"><span class="ic">👤</span><div class="tx"><b>Thông tin cá nhân</b><small>Họ tên, email, giới tính, năm sinh</small></div><span>›</span></div>
-        <div class="opt" onclick="nav('acc-context')"><span class="ic">🎯</span><div class="tx"><b>Hoàn cảnh nghe ưa thích</b><small>Tuỳ chỉnh các ngữ cảnh được gợi ý trước</small></div><span>›</span></div>
-        <div class="opt" onclick="nav('acc-pass')"><span class="ic">🔒</span><div class="tx"><b>Đổi mật khẩu</b><small>Cập nhật mật khẩu đăng nhập</small></div><span>›</span></div>
-        <div class="opt qrow" id="qRow" style="cursor:default"><span class="ic">🎧</span><div class="tx"><b>Chất lượng âm thanh</b><small id="qSub"></small></div><div class="seg" id="qSeg" role="group" aria-label="Chất lượng âm thanh"><button type="button" data-q="128">128 kbps</button><button type="button" data-q="320">320 kbps ★</button></div></div>
-        <div class="opt" id="offRow" onclick="nav('offline')"><span class="ic">⬇️</span><div class="tx"><b>Nghe offline</b><small id="offSub"></small></div><span>›</span></div>
-        <div class="opt" onclick="logout()"><span class="ic" style="background:var(--dngbg)">🚪</span><div class="tx"><b style="color:var(--red)">Đăng xuất</b><small>Thoát khỏi tài khoản hiện tại</small></div><span>›</span></div>
+        <div class="opt" onclick="nav('acc-info')"><span class="ic"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-user"></use></svg></span><div class="tx"><b>Thông tin cá nhân</b><small>Họ tên, email, giới tính, năm sinh</small></div><span><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-chevron-right"></use></svg></span></div>
+        <div class="opt" onclick="nav('acc-context')"><span class="ic"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-target"></use></svg></span><div class="tx"><b>Hoàn cảnh nghe ưa thích</b><small>Tuỳ chỉnh các ngữ cảnh được gợi ý trước</small></div><span><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-chevron-right"></use></svg></span></div>
+        <div class="opt" onclick="nav('acc-pass')"><span class="ic"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-lock"></use></svg></span><div class="tx"><b>Đổi mật khẩu</b><small>Cập nhật mật khẩu đăng nhập</small></div><span><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-chevron-right"></use></svg></span></div>
+        <div class="opt qrow" id="qRow" style="cursor:default"><span class="ic"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-headphones"></use></svg></span><div class="tx"><b>Chất lượng âm thanh</b><small id="qSub"></small></div><div class="seg" id="qSeg" role="group" aria-label="Chất lượng âm thanh"><button type="button" data-q="128">128 kbps</button><button type="button" data-q="320">320 kbps <svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-star"></use></svg></button></div></div>
+        <div class="opt" id="offRow" onclick="nav('offline')"><span class="ic"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-download"></use></svg></span><div class="tx"><b>Nghe offline</b><small id="offSub"></small></div><span><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-chevron-right"></use></svg></span></div>
+        <div class="opt" onclick="logout()"><span class="ic" style="background:var(--dngbg)"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-log-out"></use></svg></span><div class="tx"><b style="color:var(--red)">Đăng xuất</b><small>Thoát khỏi tài khoản hiện tại</small></div><span><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-chevron-right"></use></svg></span></div>
       </div>
     </section>
 
     <section class="view" id="view-offline">
-      <div class="crumb" onclick="nav('account')">‹ <b>Tài khoản</b></div>
+      <div class="crumb" onclick="nav('account')"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-chevron-left"></use></svg> <b>Tài khoản</b></div>
       <h2>Nghe offline</h2>
       <div class="box" id="offList" hidden></div>
       <div class="fav-empty" id="offEmpty">
-        <div class="fav-ic" aria-hidden="true">⬇</div>
+        <div class="fav-ic" aria-hidden="true"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-download"></use></svg></div>
         <b>Chưa có bài nào được tải về</b>
         <p>Bấm “Tải về” ở trình phát để lưu bài hát vào đây.</p>
       </div>
     </section>
 
     <section class="view" id="view-acc-info">
-      <div class="crumb" onclick="nav('account')">‹ <b>Tài khoản</b></div>
+      <div class="crumb" onclick="nav('account')"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-chevron-left"></use></svg> <b>Tài khoản</b></div>
       <h2>Thông tin cá nhân</h2>
       <div class="acct">
         <div class="acct-head">
           <i class="im-av" id="avPreview" onclick="pickAvatar()" style="cursor:pointer" title="Đổi ảnh đại diện"></i>
           <div><b>Sweeties</b><small>Ảnh đại diện</small></div>
-          <span class="edit" id="avBtn" onclick="pickAvatar()" title="Đổi ảnh" role="button" tabindex="0" aria-label="Đổi ảnh đại diện">📷</span>
+          <span class="edit" id="avBtn" onclick="pickAvatar()" title="Đổi ảnh" role="button" tabindex="0" aria-label="Đổi ảnh đại diện"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-camera"></use></svg></span>
           <input type="file" id="avFile" accept="image/*" hidden>
         </div>
         <div class="field"><label for="pName">Họ và tên</label><input id="pName" value="Sweeties" autocomplete="name"><div class="ferr" id="ePName" role="alert"></div></div>
@@ -758,7 +832,7 @@
     </section>
 
     <section class="view" id="view-acc-context">
-      <div class="crumb" onclick="nav('account')">‹ <b>Tài khoản</b></div>
+      <div class="crumb" onclick="nav('account')"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-chevron-left"></use></svg> <b>Tài khoản</b></div>
       <h2>Hoàn cảnh nghe ưa thích</h2>
       <p style="color:var(--mu);margin:-8px 0 16px;font-size:13px;max-width:460px">Chọn những hoàn cảnh bạn thường nghe nhất — MeloJam sẽ ưu tiên đưa các mục này lên đầu khi gợi ý theo ngữ cảnh.</p>
       <div class="chips">
@@ -775,11 +849,11 @@
         <button class="chip" onclick="this.classList.toggle('on')">Lãng mạn</button>
         <button class="chip" onclick="this.classList.toggle('on')">Du lịch</button>
       </div>
-      <button class="btn" style="margin-top:20px" onclick="this.textContent='✓ Đã lưu thay đổi'">Lưu thay đổi</button>
+      <button class="btn" style="margin-top:20px" onclick="mjIconText(this,'check','Đã lưu thay đổi')">Lưu thay đổi</button>
     </section>
 
     <section class="view" id="view-acc-pass">
-      <div class="crumb" onclick="nav('account')">‹ <b>Tài khoản</b></div>
+      <div class="crumb" onclick="nav('account')"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-chevron-left"></use></svg> <b>Tài khoản</b></div>
       <h2>Đổi mật khẩu</h2>
       <div class="acct">
         <div class="field"><label for="pwCur">Mật khẩu hiện tại</label><input id="pwCur" type="password" autocomplete="current-password" placeholder="••••••••"><div class="ferr" id="ePwCur" role="alert"></div></div>
@@ -797,11 +871,11 @@
       <h2>Yêu thích</h2>
       <p style="color:var(--mu);margin:-8px 0 16px;font-size:13px">Những giai điệu bạn muốn nghe đi nghe lại.</p>
       <div class="box">
-        <div class="row" onclick="setNowPlaying('Like You Do','Joji','joji')"><div class="cv im-joji"></div><div class="n"><b>Like You Do</b><span>Joji</span></div><em>4:00</em><span class="heart on" role="button">♥</span></div>
-        <div class="row" onclick="setNowPlaying('Lonely','Mac Ayres','mac')"><div class="cv im-mac"></div><div class="n"><b>Lonely</b><span>Mac Ayres</span></div><em>4:20</em><span class="heart on" role="button">♥</span></div>
-        <div class="row" onclick="setNowPlaying('Birds Eye View','Alina Baraz','alina')"><div class="cv im-alina"></div><div class="n"><b>Birds Eye View</b><span>Alina Baraz</span></div><em>2:51</em><span class="heart on" role="button">♥</span></div>
-        <div class="row" onclick="setNowPlaying('Saturn (Gali Remix)','SZA','sos')"><div class="cv im-sos"></div><div class="n"><b>Saturn (Gali Remix)</b><span>SZA</span></div><em>3:19</em><span class="heart on" role="button">♥</span></div>
-        <div class="row" onclick="setNowPlaying('Crescendolls','Daft Punk','daft')"><div class="cv im-daft"></div><div class="n"><b>Crescendolls</b><span>Daft Punk</span></div><em>3:32</em><span class="heart on" role="button">♥</span></div>
+        <div class="row" onclick="setNowPlaying('Like You Do','Joji','joji')"><div class="cv im-joji"></div><div class="n"><b>Like You Do</b><span>Joji</span></div><em>4:00</em><span class="heart on" role="button"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-heart"></use></svg></span></div>
+        <div class="row" onclick="setNowPlaying('Lonely','Mac Ayres','mac')"><div class="cv im-mac"></div><div class="n"><b>Lonely</b><span>Mac Ayres</span></div><em>4:20</em><span class="heart on" role="button"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-heart"></use></svg></span></div>
+        <div class="row" onclick="setNowPlaying('Birds Eye View','Alina Baraz','alina')"><div class="cv im-alina"></div><div class="n"><b>Birds Eye View</b><span>Alina Baraz</span></div><em>2:51</em><span class="heart on" role="button"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-heart"></use></svg></span></div>
+        <div class="row" onclick="setNowPlaying('Saturn (Gali Remix)','SZA','sos')"><div class="cv im-sos"></div><div class="n"><b>Saturn (Gali Remix)</b><span>SZA</span></div><em>3:19</em><span class="heart on" role="button"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-heart"></use></svg></span></div>
+        <div class="row" onclick="setNowPlaying('Crescendolls','Daft Punk','daft')"><div class="cv im-daft"></div><div class="n"><b>Crescendolls</b><span>Daft Punk</span></div><em>3:32</em><span class="heart on" role="button"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-heart"></use></svg></span></div>
       </div>
     </section>
     <section class="view" id="view-friends">
@@ -816,7 +890,7 @@
       <div class="fsearch">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <input id="fSearch" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
-        <button type="button" id="fClear" hidden>✕</button>
+        <button type="button" id="fClear" aria-label="Xoá tìm kiếm" hidden><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-close"></use></svg></button>
       </div>
       <div class="ftabs" id="fTabs" role="tablist"></div>
       <div id="friendList" aria-live="polite"></div>
@@ -824,16 +898,16 @@
 
   </main>
   <aside class="right">
-    <h4>Thư viện <span class="rc-tools"><button type="button" class="rc-add" id="plAddBtn" aria-label="Tạo playlist mới" title="Tạo playlist mới">+</button><span class="rc-link" onclick="nav('recent')">Gần đây <b>›</b></span></span></h4>
+    <h4>Thư viện <span class="rc-tools"><button type="button" class="rc-add" id="plAddBtn" aria-label="Tạo playlist mới" title="Tạo playlist mới"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-plus"></use></svg></button><span class="rc-link" onclick="nav('recent')">Gần đây <b><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-chevron-right"></use></svg></b></span></span></h4>
     <div class="rc-list" id="rcList">
-    <div class="row" onclick="playlist('Study Lofi','Danh sách nhạc','lofi',[['Birds Eye View','Alina Baraz','alina'],['Don’t Need To Know','Galimatias','let'],['Lonely','Mac Ayres','mac']])"><div class="cv im-lofi"></div><div class="n"><b>Study Lofi 📚</b><span>Playlist</span></div></div>
+    <div class="row" onclick="playlist('Study Lofi 📚','Danh sách nhạc','lofi',[['Birds Eye View','Alina Baraz','alina'],['Don’t Need To Know','Galimatias','let'],['Lonely','Mac Ayres','mac']])"><div class="cv im-lofi"></div><div class="n"><b>Study Lofi 📚</b><span>Playlist</span></div></div>
     <div class="row" onclick="playlist('Chạy bộ sáng','Danh sách nhạc','little',[['Crescendolls','Daft Punk','daft'],['red leather','53 Thieves','t53'],['Saturn (Gali Remix)','SZA','sos']])"><div class="cv im-little"></div><div class="n"><b>Chạy bộ sáng</b><span>Playlist</span></div></div>
     <div class="row" onclick="playlist('Đêm mưa thư giãn','Danh sách nhạc','texas',[['Lonely','Mac Ayres','mac'],['Like You Do','Joji','joji'],['Birds Eye View','Alina Baraz','alina']])"><div class="cv im-texas"></div><div class="n"><b>Đêm mưa thư giãn</b><span>Playlist</span></div></div>
     <div class="row" onclick="playlist('Cyberpunk Nights','Danh sách nhạc','cyber',[['red leather','53 Thieves','t53'],['Crescendolls','Daft Punk','daft']])"><div class="cv im-cyber"></div><div class="n"><b>Cyberpunk Nights</b><span>Playlist</span></div></div>
     <div class="row" onclick="playlist('Miền ký ức','Danh sách nhạc','red',[['Like You Do','Joji','joji'],['Saturn (Gali Remix)','SZA','sos'],['Lonely','Mac Ayres','mac'],['Don’t Need To Know','Galimatias','let']])"><div class="cv im-red"></div><div class="n"><b>Miền ký ức</b><span>Playlist</span></div></div>
     </div>
     <div class="art im-joji" id="art" role="button" tabindex="0" title="Mở trình phát toàn màn hình" aria-label="Mở trình phát toàn màn hình"></div>
-    <div class="np"><div id="npn"><button type="button" class="np-t" title="Mở album chứa bài hát">Like You Do</button><br><small style="color:var(--mu);font-weight:400"><button type="button" class="np-a" title="Xem hồ sơ nghệ sĩ">Joji</button></small></div><span id="npHeart" role="button" title="Yêu thích">♥</span></div>
+    <div class="np"><div id="npn"><button type="button" class="np-t" title="Mở album chứa bài hát">Like You Do</button><br><small style="color:var(--mu);font-weight:400"><button type="button" class="np-a" title="Xem hồ sơ nghệ sĩ">Joji</button></small></div><span id="npHeart" role="button" title="Yêu thích"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-heart"></use></svg></span></div>
   </aside>
 </div>
 <nav class="tabbar" id="tabbar" aria-label="Điều hướng chính">
@@ -876,7 +950,7 @@
     <div class="nps-panel">
       <div class="nps-info">
         <div class="nps-tx"><button type="button" class="nps-t" id="npsTitle">Like You Do</button><button type="button" class="nps-a" id="npsSub">Joji</button></div>
-        <button type="button" class="nps-ic heart" id="npsHeart" aria-label="Yêu thích" aria-pressed="false">♥</button>
+        <button type="button" class="nps-ic heart" id="npsHeart" aria-label="Yêu thích" aria-pressed="false"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-heart"></use></svg></button>
       </div>
       <div class="nps-seekw">
         <div class="nps-seek" id="npsSeek" role="slider" tabindex="0" aria-label="Tiến trình bài hát" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="nps-track"><i id="npsFill"></i></div></div>
@@ -896,7 +970,7 @@
 
 <div class="modalbg" id="payModal" hidden onclick="if(event.target===this)closePay()">
   <div class="modal">
-    <div class="modalhd"><h3>Thanh toán Premium</h3><span class="mclose" onclick="closePay()">✕</span></div>
+    <div class="modalhd"><h3>Thanh toán Premium</h3><button type="button" class="mclose" aria-label="Đóng" onclick="closePay()"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-close"></use></svg></button></div>
     <div class="payorder">
       <div><b id="payPlanName">Premium · Hàng tháng</b><span>Gia hạn tự động, huỷ bất cứ lúc nào</span></div>
       <b id="payPlanPrice">49.000đ</b>
@@ -906,8 +980,13 @@
     <div class="paymethods" id="paymethods">
       <button type="button" class="pm on" data-m="momo" onclick="selectPay('momo',this)"><img class="pmimg sq" src="assets/icons/7fb64c22.png" alt="MoMo">MoMo</button>
       <button type="button" class="pm" data-m="apple" onclick="selectPay('apple',this)"><img class="pmimg wide" src="assets/icons/6ac0a6b7.png" alt="Apple Pay"></button>
-      <button type="button" class="pm" data-m="google" onclick="selectPay('google',this)"><img class="pmimg wide" src="assets/icons/ffc50608.png" alt="Google Pay"></button>
-      <button type="button" class="pm" data-m="card" onclick="selectPay('card',this)"><span class="pmic" style="background:var(--pr)">💳</span>Thẻ tín dụng</button>
+      <button type="button" class="pm" data-m="google" onclick="selectPay('google',this)">
+        <span class="pm-google-mark">
+          <img class="pmimg wide" src="assets/icons/ffc50608.png" alt="Google Pay">
+          <img class="pmimg wide pm-dark-wordmark" src="assets/icons/ffc50608.png" alt="" aria-hidden="true">
+        </span>
+      </button>
+      <button type="button" class="pm" data-m="card" onclick="selectPay('card',this)"><span class="pmic" style="background:var(--pr)"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-card"></use></svg></span>Thẻ tín dụng</button>
     </div>
 
     <form id="payForm" onsubmit="submitPay(event)" novalidate>
@@ -919,7 +998,7 @@
       <div id="pay-apple" class="payfields" hidden>
         <div class="lbl">Thẻ liên kết</div>
         <div class="walletcard">
-          <span class="pmic" style="background:#111">🍎</span>
+          <span class="pmic" style="background:#111"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-apple"></use></svg></span>
           <div class="wtx"><b>Visa •••• 4242</b><span>Liên kết với Apple Pay</span></div>
           <span class="wtag">Mặc định</span>
         </div>
@@ -953,7 +1032,7 @@
 
 <div class="modalbg" id="successModal" hidden onclick="if(event.target===this)closeSuccess()">
   <div class="modal" style="text-align:center">
-    <div class="successIcon">✓
+    <div class="successIcon"><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-check"></use></svg>
       <span class="confetti" style="--a:0deg;--c:#2f92f7"></span>
       <span class="confetti" style="--a:45deg;--c:#f59e0b"></span>
       <span class="confetti" style="--a:90deg;--c:#e5393b"></span>
@@ -964,11 +1043,12 @@
       <span class="confetti" style="--a:315deg;--c:#34d399"></span>
     </div>
     <h3 style="margin:16px 0 4px">Thanh toán thành công!</h3>
-    <p style="color:var(--mu);font-size:13px;margin:0 0 2px">Chào mừng bạn đến với <b style="color:var(--tx)">MeloJam Premium</b> 🎉</p>
+    <p style="color:var(--mu);font-size:13px;margin:0 0 2px">Chào mừng bạn đến với <b style="color:var(--tx)">MeloJam Premium</b> <svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-confetti"></use></svg></p>
     <p id="successPlan" style="color:var(--mu);font-size:13px;margin:0 0 18px"></p>
     <button class="btn" style="width:100%" onclick="closeSuccess()">Tuyệt vời, bắt đầu nghe nhạc</button>
   </div>
 </div>
+<script src="js/icons.js"></script>
 <script src="js/tracks.js"></script>
 <script src="js/app.js"></script>
 <div id="admin" hidden>
@@ -1013,7 +1093,7 @@
       <button type="button" class="adv-cta" id="advCta"></button>
     </div>
     <div class="adv-prog" aria-hidden="true"><i id="advBar"></i></div>
-    <div class="adv-time" id="advTime">0:00 / 0:10</div>
+    <div class="adv-time"><span id="advSound" aria-hidden="true" hidden><svg class="mj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mj-i-volume"></use></svg></span> <span id="advTime">0:00 / 0:10</span></div>
     <div class="adv-next" id="advNext"></div>
     <div class="adv-up">
       <div><b>Nghe không quảng cáo</b><span>Premium: không quảng cáo, bỏ qua bài hát không giới hạn.</span></div>

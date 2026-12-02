@@ -128,7 +128,7 @@ var mode="login",lastFocus=null,okTimer=null,pending=null;
 var FIELDS=[["aName","eName"],["aEmail","eEmail"],["aPass","ePass"],["aPass2","ePass2"]];
 function setFieldErr(inp,err,msg){
   var i=$(inp),e=$(err);
-  e.textContent=msg||"";e.classList.toggle("show",!!msg);
+  mjIconText(e,msg?"warning":null,msg||"");e.classList.toggle("show",!!msg);
   i.classList.remove("bad");
   if(msg){void i.offsetWidth;i.classList.add("bad");i.setAttribute("aria-invalid","true")}else i.removeAttribute("aria-invalid");
 }
@@ -205,10 +205,11 @@ var okReg=false;
 function renderOk(u,reg){
   var esc=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")};
   $("okTitle").textContent=reg?T("Đăng ký thành công!"):T("Đăng nhập thành công!");
-  var l1=reg?T("Chào mừng {n} đến với MeloJam 🎉"):T("Chào mừng {n} quay lại 👋");
+  var l1=reg?T("Chào mừng {n} đến với MeloJam"):T("Chào mừng {n} quay lại");
+  var greetingIcon=reg?"confetti":"wave";
   var l2=reg?T("Tài khoản của bạn đã sẵn sàng."):T("Đang đưa bạn vào MeloJam…");
-  if(u&&u.role==="admin"){l1=T("Chào mừng {n} quay lại 🛡️");l2=T("Đang đưa bạn vào trang quản trị…")}
-  $("okMsg").innerHTML=esc(l1).replace("{n}","<b></b>")+"<br>"+esc(l2);
+  if(u&&u.role==="admin"){l1=T("Chào mừng {n} quay lại");greetingIcon="shield";l2=T("Đang đưa bạn vào trang quản trị…")}
+  $("okMsg").innerHTML=esc(l1).replace("{n}","<b></b>")+" "+mjIcon(greetingIcon)+"<br>"+esc(l2);
   $("okMsg").querySelector("b").textContent=u.role==="admin"?T(u.name):u.name;
 }
 function showSuccess(u,reg){
@@ -228,7 +229,7 @@ window.finishAuth=function(){
   if(wasReg&&window.mjWelcome)window.mjWelcome();   /* chỉ tài khoản mới đăng ký mới được hỏi hoàn cảnh nghe */
 };
 function toast(msg){
-  var t=$("mjToast");t.hidden=false;t.innerHTML='<i>✓</i><span></span>';t.querySelector("span").textContent=msg;
+  var t=$("mjToast");t.hidden=false;t.innerHTML='<i>'+mjIcon("check")+'</i><span></span>';t.querySelector("span").textContent=msg;
   t.classList.remove("show");void t.offsetWidth;t.classList.add("show");
   clearTimeout(toast._t);toast._t=setTimeout(function(){t.hidden=true;t.classList.remove("show")},3100);
 }
@@ -257,7 +258,7 @@ function applyUser(u){
 
 /* ---------- Lưu thông tin cá nhân ---------- */
 var PF=[["pName","ePName"],["pNick","ePNick"],["pEmail","ePEmail"],["pYear","ePYear"]];
-function pfErr(inp,err,msg){var i=$(inp),e=$(err);e.textContent=msg||"";e.classList.toggle("show",!!msg);i.classList.remove("bad");if(msg){void i.offsetWidth;i.classList.add("bad");i.setAttribute("aria-invalid","true")}else i.removeAttribute("aria-invalid")}
+function pfErr(inp,err,msg){var i=$(inp),e=$(err);mjIconText(e,msg?"warning":null,msg||"");e.classList.toggle("show",!!msg);i.classList.remove("bad");if(msg){void i.offsetWidth;i.classList.add("bad");i.setAttribute("aria-invalid","true")}else i.removeAttribute("aria-invalid")}
 PF.forEach(function(p){$(p[0]).addEventListener("input",function(){if($(p[1]).classList.contains("show"))pfErr(p[0],p[1],"")})});
 window.saveProfile=function(){
   var name=$("pName").value.trim().replace(/\s+/g," "),em=$("pEmail").value.trim(),yr=$("pYear").value.trim(),err={};
@@ -274,7 +275,7 @@ window.saveProfile=function(){
   var u=Object.assign({},curUser||{},{name:name,email:em,gender:$("pGender").value,year:yr,nick:nick,nickChangedAt:(nick!==curN?Date.now():(curUser&&curUser.nickChangedAt))});
   try{localStorage.setItem("mj-auth",JSON.stringify(u))}catch(e){}
   applyUser(u);
-  var btn=$("pSave");btn.textContent="✓ Đã lưu thay đổi";clearTimeout(btn._t);btn._t=setTimeout(function(){btn.textContent="Lưu thay đổi"},2200);
+  var btn=$("pSave");mjIconText(btn,"check","Đã lưu thay đổi");clearTimeout(btn._t);btn._t=setTimeout(function(){btn.textContent="Lưu thay đổi"},2200);
   toast("Đã cập nhật thông tin: "+name);
 };
 

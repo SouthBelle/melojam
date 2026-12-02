@@ -11,7 +11,7 @@ var PLAN={free:"Miễn phí",month:"Premium · Tháng",year:"Premium · Năm"};
 var PRICE={month:49000,year:470400};
 var METHOD={momo:"MoMo",apple:"Apple Pay",google:"Google Pay",card:"Thẻ tín dụng"};
 var MCOL={momo:"#d82d8b",apple:"#64748b",google:"#2f92f7",card:"#f59e0b"};
-var GENRES=["Lofi / Study","R&B / Soul","EDM / Dance","Synthwave","Pop","Alternative"];
+var GENRES=Object.keys(window.GENRES);
 var COVERS={daft:"Daft Punk",sos:"SZA",let:"Galimatias",t53:"53 Thieves",mac:"Mac Ayres",alina:"Alina Baraz",joji:"Joji",lofi:"Study Lofi",little:"Chạy bộ sáng",texas:"Đêm mưa thư giãn",cyber:"Cyberpunk Nights",red:"Miền ký ức"};
 var PER=10;
 var DB=null,UI={page:"dash",
@@ -138,14 +138,14 @@ function pageDash(){
   var tot=parts.reduce(function(a,x){return a+x.v},0)||1;
   var legend=parts.map(function(x){return'<div><i style="background:'+x.c+'"></i>'+METHOD[x.k]+'<b>'+Math.round(x.v/tot*100)+'%</b></div>'}).join("");
   var ev=[];
-  U.forEach(function(u){ev.push({t:u.joined,i:"👤",h:"<b>"+esc(u.name)+"</b> đăng ký tài khoản"})});
-  T.forEach(function(x){ev.push({t:x.time,i:x.st==="ok"?"💎":x.st==="fail"?"⚠️":"↩️",h:x.st==="ok"?"<b>"+esc(x.uname)+"</b> nâng cấp "+PLAN[x.plan]+" ("+money(x.amount)+", "+METHOD[x.method]+")":x.st==="fail"?"Thanh toán của <b>"+esc(x.uname)+"</b> thất bại ("+x.id+")":"Giao dịch <b>"+x.id+"</b> đã hoàn tiền"})});
+  U.forEach(function(u){ev.push({t:u.joined,i:"user",h:"<b>"+esc(u.name)+"</b> đăng ký tài khoản"})});
+  T.forEach(function(x){ev.push({t:x.time,i:x.st==="ok"?"diamond":x.st==="fail"?"warning":"refund",h:x.st==="ok"?"<b>"+esc(x.uname)+"</b> nâng cấp "+PLAN[x.plan]+" ("+money(x.amount)+", "+METHOD[x.method]+")":x.st==="fail"?"Thanh toán của <b>"+esc(x.uname)+"</b> thất bại ("+x.id+")":"Giao dịch <b>"+x.id+"</b> đã hoàn tiền"})});
   ev.sort(function(a,b){return new Date(b.t)-new Date(a.t)});
-  var feed=ev.slice(0,7).map(function(e){return'<div><span class="dot">'+e.i+'</span><div><p>'+e.h+'</p><small>'+ago(e.t)+'</small></div></div>'}).join("");
+  var feed=ev.slice(0,7).map(function(e){return'<div><span class="dot">'+mjIcon(e.i)+'</span><div><p>'+e.h+'</p><small>'+ago(e.t)+'</small></div></div>'}).join("");
   var top=DB.songs.filter(function(s){return s.st==="show"}).sort(function(a,b){return b.plays-a.plays}).slice(0,5),mx=top.length?top[0].plays:1;
   var t5=top.map(function(s){return'<div class="r"><div class="cv im-'+s.cover+'"></div><div class="n"><b>'+esc(s.title)+'</b><span>'+esc(s.artist)+'</span><div class="bar"><i style="width:'+Math.round(s.plays/mx*100)+'%"></i></div></div><em>'+num(s.plays)+' lượt</em></div>'}).join("");
   var today=new Date();
-  return'<div class="ad-hello"><h2>Xin chào, '+esc(CFG.name)+' 👋</h2><p>Hôm nay là '+fdate(today)+'. Đây là tình hình MeloJam.</p></div>'+
+  return'<div class="ad-hello"><h2>Xin chào, '+esc(CFG.name)+' '+mjIcon("wave")+'</h2><p>Hôm nay là '+fdate(today)+'. Đây là tình hình MeloJam.</p></div>'+
   '<div class="ad-grid ad-kpis">'+
     kp("users","Tổng người dùng",num(U.length),'<b class="up">+'+new7+'</b> đăng ký trong 7 ngày qua')+
     kp("crown","Thuê bao Premium",num(prem),'<b>'+Math.round(prem/(U.length||1)*100)+'%</b> tổng số người dùng')+
@@ -164,9 +164,9 @@ function pager(key,total,pg){
   var pages=Math.max(1,Math.ceil(total/PER));pg=Math.min(pg,pages);
   var from=total?(pg-1)*PER+1:0,to=Math.min(total,pg*PER),b="";
   var win=[];for(var i=1;i<=pages;i++)if(i===1||i===pages||Math.abs(i-pg)<=1)win.push(i);
-  b+='<button data-act="pg" data-k="'+key+'" data-v="'+(pg-1)+'" '+(pg<=1?"disabled":"")+' aria-label="Trang trước">‹</button>';
+  b+='<button data-act="pg" data-k="'+key+'" data-v="'+(pg-1)+'" '+(pg<=1?"disabled":"")+' aria-label="Trang trước">'+mjIcon("chevron-left")+'</button>';
   var prevI=0;win.forEach(function(i){if(i-prevI>1)b+='<span style="margin:0 2px">…</span>';b+='<button data-act="pg" data-k="'+key+'" data-v="'+i+'" class="'+(i===pg?"on":"")+'">'+i+'</button>';prevI=i});
-  b+='<button data-act="pg" data-k="'+key+'" data-v="'+(pg+1)+'" '+(pg>=pages?"disabled":"")+' aria-label="Trang sau">›</button>';
+  b+='<button data-act="pg" data-k="'+key+'" data-v="'+(pg+1)+'" '+(pg>=pages?"disabled":"")+' aria-label="Trang sau">'+mjIcon("chevron-right")+'</button>';
   return'<div class="ad-pager"><span>Hiển thị '+from+'–'+to+' / '+total+'</span>'+b+'</div>';
 }
 function slice(arr,st){var pages=Math.max(1,Math.ceil(arr.length/PER));if(st.pg>pages)st.pg=pages;if(st.pg<1)st.pg=1;return arr.slice((st.pg-1)*PER,st.pg*PER)}
@@ -305,7 +305,7 @@ function leaveAdmin(){
   $("admin").hidden=true;document.body.classList.remove("admin");document.body.classList.add("guest");
   if(prevTitle)document.title=prevTitle;
   var l=$("landing");if(l)l.scrollTop=0;
-  var t=$("mjToast");if(t){t.hidden=false;t.innerHTML="<i>✓</i><span></span>";t.querySelector("span").textContent="Bạn đã đăng xuất khỏi trang quản trị.";t.classList.remove("show");void t.offsetWidth;t.classList.add("show");clearTimeout(leaveAdmin._t);leaveAdmin._t=setTimeout(function(){t.hidden=true;t.classList.remove("show")},3100)}
+  var t=$("mjToast");if(t){t.hidden=false;t.innerHTML='<i>'+mjIcon("check")+'</i><span></span>';t.querySelector("span").textContent="Bạn đã đăng xuất khỏi trang quản trị.";t.classList.remove("show");void t.offsetWidth;t.classList.add("show");clearTimeout(leaveAdmin._t);leaveAdmin._t=setTimeout(function(){t.hidden=true;t.classList.remove("show")},3100)}
 }
 window.mjEnterAdmin=enterAdmin;
 

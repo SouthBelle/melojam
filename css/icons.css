@@ -1,0 +1,109 @@
+.mj-icon-sprite {
+  position: absolute;
+  pointer-events: none;
+}
+
+.mj-icon {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+  vertical-align: -.17em;
+  color: var(--mj-icon-ink, var(--pr));
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mj-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.search > .mj-icon,
+.bell > .mj-icon,
+.top-prefs summary > .mj-icon {
+  width: 18px;
+  height: 18px;
+}
+
+:is(.row .heart, #npHeart, .nps-ic.heart) > .mj-icon {
+  color: inherit;
+}
+
+:is(.row .heart, #npHeart, .nps-ic.heart).on > .mj-icon {
+  fill: currentColor;
+}
+
+.nps-ic.heart > .mj-icon {
+  stroke-width: 1.8;
+}
+
+.lp-ctx .em {
+  --mj-icon-ink: #1766b3;
+}
+
+.lp-plan li,
+.plan li,
+.pact .pcol li {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+:is(.lp-plan, .plan, .pact .pcol) li > .mj-icon {
+  margin-top: .2em;
+}
+
+.adv-art,
+.adv-skip:not(:disabled),
+.mj-toast i,
+#pay-apple .pmic {
+  --mj-icon-ink: #79c5ff;
+}
+
+.adv-art > .mj-icon {
+  width: 1em;
+  height: 1em;
+}
+
+.adv-art {
+  opacity: .75;
+}
+
+:is(.btn:not(.o), .cta:not(.ispro), .fbtn.pri, .fbtn.ico:hover, .pm[data-m="card"] .pmic, .lp-pill:hover, .rc-add:hover, .side h6.fr-h .fr-add:hover),
+html[data-theme="dark"] .adv-skip:not(:disabled) {
+  --mj-icon-ink: #103b65;
+}
+
+.successIcon > .mj-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.pmic > .mj-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.mj-toast i {
+  background: #133956;
+}
+
+.rc-add,
+.side h6.fr-h .fr-add,
+.fbtn.ico.play {
+  padding: 0;
+}
+
+button.mclose {
+  appearance: none;
+  background: transparent;
+  border: 0;
+}

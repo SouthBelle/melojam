@@ -20,17 +20,17 @@ function cfg(){return window.MJ_ADS_CFG||DEF}
 var CREATIVES=[
  /* pre:true = quảng cáo Premium (nút mở màn thanh toán); song = bài hát trong app (nút "Nghe ngay" phát bài đó);
     sound:"audio/x.mp3" = sound riêng cho mẫu đó, nếu không có thì dùng cfg.adSound; snd:false = mẫu không có sound (chạy adSeconds giây) */
- {g1:"#1b1f3a",g2:"#2f92f7",art:"🎧",brand:"MeloJam Premium",title:"Nghe nhạc không quảng cáo.",body:"Bỏ qua bài hát không giới hạn, nghe mọi lúc mọi nơi. Dùng thử Premium ngay.",cta:"Dùng thử Premium",pre:true},
- {g1:"#7a2e0e",g2:"#f59e0b",art:"🍜",brand:"Phở Bà Tám",title:"Nóng hổi từng muỗng nước dùng.",body:"Phở bò tái nạm hầm 12 tiếng. Giao tận nơi trong 25 phút, freeship đơn đầu.",cta:"Đặt phở ngay"},
- {g1:"#111827",g2:"#ec4899",art:"👕",brand:"Cotton Lab",title:"Mặc đẹp, giá mềm.",body:"Bộ sưu tập thu đông mới, đồng giá từ 199k. Đổi trả trong 30 ngày.",cta:"Mua sắm · giảm 30%"},
- {g1:"#0f766e",g2:"#34d399",art:"👟",brand:"Bước Nhanh Sneaker",title:"Chạy nhẹ, đi êm cả ngày.",body:"Giày thể thao đế siêu nhẹ, tặng kèm tất khi mua 2 đôi.",cta:"Xem mẫu mới"},
- {g1:"#4a3426",g2:"#d08a4a",art:"☕",brand:"Nhà Sao Coffee",title:"Ngon từ hạt, tỉnh từng phút.",body:"Cà phê rang xay mỗi sáng. Đặt trước, nhận ngay ở quầy.",cta:"Đặt ngay · giảm 20%"},
- {g1:"#2f92f7",g2:"#7a5cf6",art:"📶",brand:"Gió Mới 5G",title:"Data thả ga, nhạc không ngắt quãng.",body:"Gói cước mới cho người mê nghe nhạc. Tặng 3 tháng đầu.",cta:"Tìm hiểu gói cước"},
- {g1:"#ef5d3a",g2:"#ffb347",art:"🍱",brand:"Bếp Nhà Mình",title:"Giao nhanh, ăn ngon ngay.",body:"Món nhà làm giao tận nơi trong 30 phút. Freeship đơn đầu tiên.",cta:"Xem thực đơn"},
- {g1:"#0c4a6e",g2:"#38bdf8",art:"✈️",brand:"Vivu Travel",title:"Đi đâu cũng được, miễn là đi.",body:"Vé máy bay và khách sạn trọn gói, giảm đến 25% cho chuyến đầu tiên.",cta:"Săn vé ngay"},
- {g1:"#312e81",g2:"#ec4899",art:"🔥",brand:"Đang thịnh hành trên MeloJam",title:"Like You Do — Joji",body:"Bài hát được nghe nhiều tuần này. Nghe ngay khi quảng cáo kết thúc.",cta:"Nghe ngay",song:{t:"Like You Do",s:"Joji",i:"joji"}},
- {g1:"#0f172a",g2:"#7c3aed",art:"💿",brand:"Mới thêm vào MeloJam",title:"Crescendolls — Daft Punk",body:"Điệu electro kinh điển, vừa được thêm vào thư viện của bạn.",cta:"Nghe ngay",song:{t:"Crescendolls",s:"Daft Punk",i:"daft"}},
- {g1:"#7c2d12",g2:"#fb7185",art:"🎶",brand:"Gợi ý cho bạn",title:"Saturn (Gali Remix) — SZA",body:"Bản remix đang được nhiều người lưu. Thử nghe xem có hợp gu không.",cta:"Nghe ngay",song:{t:"Saturn (Gali Remix)",s:"SZA",i:"sos"}}
+ {g1:"#1b1f3a",g2:"#2f92f7",art:"headphones",brand:"MeloJam Premium",title:"Nghe nhạc không quảng cáo.",body:"Bỏ qua bài hát không giới hạn, nghe mọi lúc mọi nơi. Dùng thử Premium ngay.",cta:"Dùng thử Premium",pre:true},
+ {g1:"#7a2e0e",g2:"#f59e0b",art:"noodles",brand:"Phở Bà Tám",title:"Nóng hổi từng muỗng nước dùng.",body:"Phở bò tái nạm hầm 12 tiếng. Giao tận nơi trong 25 phút, freeship đơn đầu.",cta:"Đặt phở ngay"},
+ {g1:"#111827",g2:"#ec4899",art:"shirt",brand:"Cotton Lab",title:"Mặc đẹp, giá mềm.",body:"Bộ sưu tập thu đông mới, đồng giá từ 199k. Đổi trả trong 30 ngày.",cta:"Mua sắm · giảm 30%"},
+ {g1:"#0f766e",g2:"#34d399",art:"sneaker",brand:"Bước Nhanh Sneaker",title:"Chạy nhẹ, đi êm cả ngày.",body:"Giày thể thao đế siêu nhẹ, tặng kèm tất khi mua 2 đôi.",cta:"Xem mẫu mới"},
+ {g1:"#4a3426",g2:"#d08a4a",art:"coffee",brand:"Nhà Sao Coffee",title:"Ngon từ hạt, tỉnh từng phút.",body:"Cà phê rang xay mỗi sáng. Đặt trước, nhận ngay ở quầy.",cta:"Đặt ngay · giảm 20%"},
+ {g1:"#2f92f7",g2:"#7a5cf6",art:"signal",brand:"Gió Mới 5G",title:"Data thả ga, nhạc không ngắt quãng.",body:"Gói cước mới cho người mê nghe nhạc. Tặng 3 tháng đầu.",cta:"Tìm hiểu gói cước"},
+ {g1:"#ef5d3a",g2:"#ffb347",art:"food-box",brand:"Bếp Nhà Mình",title:"Giao nhanh, ăn ngon ngay.",body:"Món nhà làm giao tận nơi trong 30 phút. Freeship đơn đầu tiên.",cta:"Xem thực đơn"},
+ {g1:"#0c4a6e",g2:"#38bdf8",art:"plane",brand:"Vivu Travel",title:"Đi đâu cũng được, miễn là đi.",body:"Vé máy bay và khách sạn trọn gói, giảm đến 25% cho chuyến đầu tiên.",cta:"Săn vé ngay"},
+ {g1:"#312e81",g2:"#ec4899",art:"flame",brand:"Đang thịnh hành trên MeloJam",title:"Like You Do — Joji",body:"Bài hát được nghe nhiều tuần này. Nghe ngay khi quảng cáo kết thúc.",cta:"Nghe ngay",song:{t:"Like You Do",s:"Joji",i:"joji"}},
+ {g1:"#0f172a",g2:"#7c3aed",art:"disc",brand:"Mới thêm vào MeloJam",title:"Crescendolls — Daft Punk",body:"Điệu electro kinh điển, vừa được thêm vào thư viện của bạn.",cta:"Nghe ngay",song:{t:"Crescendolls",s:"Daft Punk",i:"daft"}},
+ {g1:"#7c2d12",g2:"#fb7185",art:"music",brand:"Gợi ý cho bạn",title:"Saturn (Gali Remix) — SZA",body:"Bản remix đang được nhiều người lưu. Thử nghe xem có hợp gu không.",cta:"Nghe ngay",song:{t:"Saturn (Gali Remix)",s:"SZA",i:"sos"}}
 ];
 /* chọn ngẫu nhiên một mẫu, không lặp lại mẫu vừa hiện */
 function pickIdx(){var n=CREATIVES.length,k=Math.floor(Math.random()*n);if(n>1&&k===rot)k=(k+1+Math.floor(Math.random()*(n-1)))%n;return k}
@@ -58,7 +58,7 @@ function gate(kind,go,next,hold){
 }
 function toast(msg){
   var t=$("mjToast");if(!t)return;
-  t.hidden=false;t.innerHTML="<i>ℹ</i><span></span>";t.querySelector("span").textContent=msg;
+  t.hidden=false;t.innerHTML='<i>'+mjIcon("info")+'</i><span></span>';t.querySelector("span").textContent=msg;
   t.classList.remove("show");void t.offsetWidth;t.classList.add("show");
   clearTimeout(toast._t);toast._t=setTimeout(function(){t.hidden=true;t.classList.remove("show")},3100);
 }
@@ -116,7 +116,7 @@ function showAd(kind,go,next,hold){
   }prevFocus=document.activeElement;
   try{if(hold)hold()}catch(e){}                           /* tạm dừng nhạc trong lúc quảng cáo */
   var cv=$("advCreative");cv.style.setProperty("--g1",cr.g1);cv.style.setProperty("--g2",cr.g2);
-  $("advArt").textContent=cr.art;$("advBrand").textContent=cr.brand;$("advTitle").textContent=cr.title;$("advBody").textContent=cr.body;$("advCta").textContent=cr.cta;
+  $("advArt").innerHTML=mjIcon(cr.art);$("advBrand").textContent=cr.brand;$("advTitle").textContent=cr.title;$("advBody").textContent=cr.body;$("advCta").textContent=cr.cta;
   $("advWhy").textContent=kind==="skip"
     ?"Bạn đã bỏ qua nhiều bài liên tiếp. Xem quảng cáo ngắn để tiếp tục, hoặc nâng cấp Premium để bỏ qua không giới hạn."
     :"Quảng cáo ngắn trước bài tiếp theo.";
@@ -129,7 +129,7 @@ function showAd(kind,go,next,hold){
   setTimeout(function(){var s=$("advCard");if(s)try{s.focus({preventScroll:true})}catch(e){}},60);   /* focus vào khung, không vào nút nào: tránh lỡ bấm Space/Enter là nâng cấp */
 }
 var lastRemaining=null;
-function skipLabel(remaining){return remaining>0?"Bỏ qua sau "+remaining+"s":"Bỏ qua ›"}
+function skipLabel(remaining){return remaining>0?"Bỏ qua sau "+remaining+"s":"Bỏ qua"}
 function tickAd(){
   var nowT=performance.now();
   if(window.isPremium){closeAd();return}                   /* đã nâng cấp xong: hết quảng cáo */
@@ -139,12 +139,13 @@ function tickAd(){
     else{total=sndDur;el=snd.currentTime;useSnd=true}
   }
   $("advBar").style.width=Math.min(100,el/total*100)+"%";
-  $("advTime").textContent=(useSnd?"🔊 ":"")+fmt(Math.min(el,total))+" / "+fmt(Math.round(total));
+  $("advSound").hidden=!useSnd;
+  $("advTime").textContent=fmt(Math.min(el,total))+" / "+fmt(Math.round(total));
   var remain=Math.max(0,Math.ceil(c.skippableAfter-el));
   if(remain!==lastRemaining){
     lastRemaining=remain;
     sk.disabled=remain>0;
-    $("advSkipLabel").textContent=skipLabel(remain);
+    mjIconText($("advSkipLabel"),remain?null:"chevron-right",skipLabel(remain),"after");
   }
   if(el>=total-0.05||(useSnd&&snd.ended))closeAd();
 }

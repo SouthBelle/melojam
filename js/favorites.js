@@ -31,7 +31,7 @@ function curTrack(){
 /* ----- toast (dùng lại #mjToast của app) ----- */
 function toast(msg){
   var t=$("mjToast");if(!t)return;
-  t.hidden=false;t.innerHTML="<i>♥</i><span></span>";t.querySelector("span").textContent=msg;
+  t.hidden=false;t.innerHTML='<i>'+mjIcon("heart")+'</i><span></span>';t.querySelector("span").textContent=msg;
   t.classList.remove("show");void t.offsetWidth;t.classList.add("show");
   clearTimeout(toast._t);toast._t=setTimeout(function(){t.hidden=true;t.classList.remove("show")},2600);
 }
@@ -44,7 +44,7 @@ function setState(h,on,tr){
 function decorate(){                                   /* thêm nút tim vào dòng bài hát nào chưa có */
   document.querySelectorAll(".main .row").forEach(function(r){
     if(r.querySelector(".heart")||!rowTrack(r))return;
-    var h=document.createElement("span");h.className="heart";h.setAttribute("role","button");h.textContent="♥";r.appendChild(h);
+    var h=document.createElement("span");h.className="heart";h.setAttribute("role","button");h.innerHTML=mjIcon("heart");r.appendChild(h);
   });
 }
 function syncAll(){
@@ -55,14 +55,14 @@ function syncAll(){
 /* ----- vẽ lại mục Yêu thích từ danh sách ----- */
 function rowHtml(x){
   var t=esc(x.t),a=esc(x.a);
-  return '<div class="row" data-k="'+esc(key(x.t,x.a))+'" onclick="setNowPlaying(\''+t+'\',\''+a+'\',\''+esc(x.c)+'\')"><div class="cv im-'+esc(x.c)+'"></div><div class="n"><b>'+t+'</b><span>'+a+'</span></div><em>'+mjDur(x.t,x.a)+'</em><span class="heart on" role="button">♥</span></div>';
+  return '<div class="row" data-k="'+esc(key(x.t,x.a))+'" onclick="setNowPlaying(\''+t+'\',\''+a+'\',\''+esc(x.c)+'\')"><div class="cv im-'+esc(x.c)+'"></div><div class="n"><b>'+t+'</b><span>'+a+'</span></div><em>'+mjDur(x.t,x.a)+'</em><span class="heart on" role="button">'+mjIcon("heart")+'</span></div>';
 }
 function renderFavorites(){
   var v=$("view-favorites");if(!v)return;
   var n=favs.length,sub=(n?n+" bài hát · ":"")+"Những giai điệu bạn muốn nghe đi nghe lại.";
   var h='<h2>Yêu thích</h2><p style="color:var(--mu);margin:-8px 0 16px;font-size:13px">'+esc(sub)+'</p>';
   h+=n?'<div class="box" id="favBox">'+favs.map(rowHtml).join("")+'</div>'
-      :'<div class="fav-empty"><div class="fav-ic">♡</div><b>Chưa có bài hát yêu thích</b><p>Bấm vào biểu tượng ♥ ở bất kỳ bài hát nào để thêm vào đây.</p><button type="button" class="btn" onclick="nav(\'genre\')">Khám phá thể loại</button></div>';
+      :'<div class="fav-empty"><div class="fav-ic">'+mjIcon("heart")+'</div><b>Chưa có bài hát yêu thích</b><p>Bấm vào biểu tượng trái tim ở bất kỳ bài hát nào để thêm vào đây.</p><button type="button" class="btn" onclick="nav(\'genre\')">Khám phá thể loại</button></div>';
   /* FLIP: ghi lại vị trí các hàng cũ, vẽ lại, rồi cho các hàng trượt từ chỗ cũ lên chỗ mới thay vì nhảy */
   var live=v.classList.contains("on")&&!matchMedia("(prefers-reduced-motion:reduce)").matches,oldTop={},oldBox=$("favBox"),oh=oldBox?oldBox.offsetHeight:0;
   if(live&&oldBox)v.querySelectorAll(".row[data-k]").forEach(function(r){oldTop[r.dataset.k]=r.getBoundingClientRect().top});

@@ -256,7 +256,6 @@ height:calc(var(--appH,100dvh) - env(safe-area-inset-top,0px) - env(safe-area-in
 
 /* ---------- Báo lỗi form thanh toán ---------- */
 .ferr{font-size:13px;font-weight:600;line-height:1.4;margin:-4px 0 12px;color:var(--red)}
-.ferr.show::before{content:"⚠";margin-right:6px}
 .finput.bad{border-color:var(--red);background:var(--errbg);animation:fshake .3s}
 .finput.bad:focus{outline-color:var(--red)}
 @keyframes fshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
@@ -279,6 +278,44 @@ height:calc(var(--appH,100dvh) - env(safe-area-inset-top,0px) - env(safe-area-in
 .top-prefs summary::-webkit-details-marker{display:none}
 .top-prefs-panel{position:absolute;z-index:55;top:calc(100% + 8px);right:0;display:flex;align-items:center;gap:8px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.16)}
 .top-prefs:not([open]) .top-prefs-panel{display:none}
+@media (prefers-reduced-motion: no-preference) and (width < 840px),
+       (prefers-reduced-motion: no-preference) and (width < 1100px) and (height < 501px) {
+  .top-prefs summary,
+  .top-prefs summary > svg {
+    transition: transform .2s ease-out;
+  }
+  .top-prefs summary:active { transform: scale(.92); }
+  .top-prefs[open] summary > svg { transform: rotate(45deg); }
+  .top-prefs-panel { transform-origin: top right; }
+
+  @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+    .top-prefs::details-content {
+      transition: content-visibility .18s allow-discrete;
+    }
+    .top-prefs-panel {
+      transition: opacity .18s ease-out, transform .18s ease-out;
+    }
+    .top-prefs:not([open]) .top-prefs-panel {
+      display: flex;
+      opacity: 0;
+      transform: translateY(-6px) scale(.96);
+      pointer-events: none;
+    }
+    @starting-style {
+      .top-prefs[open] .top-prefs-panel {
+        opacity: 0;
+        transform: translateY(-6px) scale(.96);
+      }
+    }
+  }
+
+  @supports not (selector(details::details-content) and (transition-behavior: allow-discrete)) {
+    .top-prefs[open] .top-prefs-panel { animation: prefsPanelIn .18s ease-out; }
+  }
+}
+@keyframes prefsPanelIn {
+  from { opacity: 0; transform: translateY(-6px) scale(.96); }
+}
 .top-prefs .mj-lang button{padding:5px 8px;font-size:11px}
 .top-prefs .mj-lang button[aria-pressed=true],.top-prefs .mj-lang button[aria-pressed=true]:hover{background:var(--pr2);color:var(--tx)}
 @media(min-width:700px) and (max-width:1099px){

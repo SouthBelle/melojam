@@ -32,9 +32,9 @@ function guess(t){t=t.toLowerCase();var c=[["học","Học tập"],["làm việc
 function go(){var q=document.getElementById("q").value.trim();if(q)guess(q);var r=document.getElementById("res");r.hidden=false;
 setTimeout(function(){var L=S[ctx],h='<h3>Gợi ý cho hoàn cảnh: '+ctx+'</h3><div class="why">'+(WHY[ctx]||"")+'</div>';
 L.forEach(function(s,i){h+='<div class="row sg-row" style="--i:'+i+'" onclick="play('+i+')" id="r'+i+'"><div class="cv im-'+s[2]+'"></div><div class="n"><b>'+s[0]+'</b><span>'+s[1]+'</span></div><em>'+mjDur(s[0],s[1])+'</em></div>'});
-h+='<div class="acts"><button class="btn" onclick="play(0)">▶ Nghe ngay</button><button class="btn o" id="sgSave" data-ctx="'+ctx+'" onclick="saveSuggest(this)">'+(window.MJPlaylists&&MJPlaylists.hasSuggest(ctx)?'✓ Đã lưu vào thư viện':'Lưu vào thư viện')+'</button><button class="btn o" onclick="go()">Gợi ý lại</button></div>';r.classList.remove("sg-in");r.style.setProperty("--n",L.length);r.innerHTML=h;void r.offsetWidth;r.classList.add("sg-in")},1100)}
+h+='<div class="acts"><button class="btn" onclick="play(0)">'+mjIcon("play")+' Nghe ngay</button><button class="btn o" id="sgSave" data-ctx="'+ctx+'" onclick="saveSuggest(this)">'+(window.MJPlaylists&&MJPlaylists.hasSuggest(ctx)?mjIcon("check")+' Đã lưu vào thư viện':'Lưu vào thư viện')+'</button><button class="btn o" onclick="go()">Gợi ý lại</button></div>';r.classList.remove("sg-in");r.style.setProperty("--n",L.length);r.innerHTML=h;void r.offsetWidth;r.classList.add("sg-in")},1100)}
 
-function saveSuggest(btn){var c=btn.getAttribute("data-ctx")||ctx;if(!window.MJPlaylists||!S[c])return;var on=MJPlaylists.toggleSuggest(c,S[c]);btn.textContent=on?"✓ Đã lưu vào thư viện":"Lưu vào thư viện"}
+function saveSuggest(btn){var c=btn.getAttribute("data-ctx")||ctx;if(!window.MJPlaylists||!S[c])return;var on=MJPlaylists.toggleSuggest(c,S[c]);mjIconText(btn,on?"check":null,on?"Đã lưu vào thư viện":"Lưu vào thư viện")}
 
 function play(i){var s=S[ctx][i];setNowPlaying(s[0],s[1],s[2]);document.querySelectorAll("#res .row").forEach(function(e){e.classList.remove("on")});var e=document.getElementById("r"+i);if(e)e.classList.add("on")}
 function setNowPlaying(title,sub,img){cur=[title,sub,img];playing=true;document.getElementById("pn").textContent=title+" – "+sub;(function(){var n=document.getElementById("npn");n.innerHTML='<button type="button" class="np-t" title="Mở album chứa bài hát"></button><br><small style="color:var(--mu);font-weight:400"><button type="button" class="np-a" title="Xem hồ sơ nghệ sĩ"></button></small>';n.querySelector(".np-t").textContent=title;var a=n.querySelector(".np-a");a.textContent=sub;a.hidden=!sub})();document.getElementById("art").className="art im-"+img;document.getElementById("plIcon").innerHTML=PAUSE_ICON;if(window.MJ)MJ.load(title,sub,img)}
@@ -43,26 +43,29 @@ document.getElementById("q").addEventListener("keydown",function(e){if(e.key==="
 
 var SEARCH_ARTISTS=[["Joji","joji"],["Galimatias","let"],["53 Thieves","t53"],["Alina Baraz","alina"],["Daft Punk","daft"],["Mac Ayres","mac"],["SZA","sos"]];
 var SEARCH_PLAYLISTS=[
-["Study Lofi","Danh sách nhạc","lofi",[["Birds Eye View","Alina Baraz","alina"],["Don’t Need To Know","Galimatias","let"],["Lonely","Mac Ayres","mac"]]],
+["Study Lofi 📚","Danh sách nhạc","lofi",[["Birds Eye View","Alina Baraz","alina"],["Don’t Need To Know","Galimatias","let"],["Lonely","Mac Ayres","mac"]]],
 ["Chạy bộ sáng","Danh sách nhạc","little",[["Crescendolls","Daft Punk","daft"],["red leather","53 Thieves","t53"],["Saturn (Gali Remix)","SZA","sos"]]],
 ["Đêm mưa thư giãn","Danh sách nhạc","texas",[["Lonely","Mac Ayres","mac"],["Like You Do","Joji","joji"],["Birds Eye View","Alina Baraz","alina"]]],
 ["Cyberpunk Nights","Danh sách nhạc","cyber",[["red leather","53 Thieves","t53"],["Crescendolls","Daft Punk","daft"]]],
 ["Miền ký ức","Danh sách nhạc","red",[["Like You Do","Joji","joji"],["Saturn (Gali Remix)","SZA","sos"],["Lonely","Mac Ayres","mac"],["Don’t Need To Know","Galimatias","let"]]],
 ["MeloJam Mix","Tuyển chọn của MeloJam","daft",[["Crescendolls","Daft Punk","daft"],["Saturn (Gali Remix)","SZA","sos"],["Don’t Need To Know","Galimatias","let"],["red leather","53 Thieves","t53"],["Lonely","Mac Ayres","mac"],["Birds Eye View","Alina Baraz","alina"],["Like You Do","Joji","joji"]]]
 ];
-var SEARCH_SONGS=[["Crescendolls","Daft Punk","daft"],["Saturn (Gali Remix)","SZA","sos"],["Don’t Need To Know","Galimatias","let"],["red leather","53 Thieves","t53"],["Lonely","Mac Ayres","mac"],["Birds Eye View","Alina Baraz","alina"],["Like You Do","Joji","joji"]];
-
 function openSearch(){if(!document.getElementById("view-search").classList.contains("on")){nav("search");doSearch(document.getElementById("gsearch").value)}}
 function esc(s){return String(s).replace(/'/g,"")}
 function escHtml(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function songSearchText(text){return mjNorm(text).replace(/[\s\u2010-\u2015-]+/g," ").trim()}
 function doSearch(q){nav("search");q=q.trim().toLowerCase();var r=document.getElementById("search-results");
 if(!q){r.innerHTML='<p style="color:var(--mu);font-size:13px">Nhập tên bài hát, nghệ sĩ hoặc playlist để tìm kiếm.</p>';return}
-var songs=SEARCH_SONGS.filter(function(s){return s[0].toLowerCase().indexOf(q)>-1||s[1].toLowerCase().indexOf(q)>-1});
+var songQuery=songSearchText(q);
+var songs=songQuery?MJ_TRACKS.filter(function(track){return songSearchText(track.t+" "+track.a).includes(songQuery)}):[];
 var pls=SEARCH_PLAYLISTS.map(function(p,i){return[p,i]}).filter(function(x){return x[0][0].toLowerCase().indexOf(q)>-1||x[0][1].toLowerCase().indexOf(q)>-1});
 var artists=SEARCH_ARTISTS.filter(function(a){return a[0].toLowerCase().indexOf(q)>-1});
 if(!songs.length&&!pls.length&&!artists.length){r.innerHTML='<p style="color:var(--mu);font-size:13px">Không tìm thấy kết quả cho "'+escHtml(q)+'".</p>';return}
 var h="";
-if(songs.length){h+='<section class="box"><h3>Bài hát</h3>'+songs.map(function(s){return '<div class="row" onclick="setNowPlaying(\''+esc(s[0])+'\',\''+esc(s[1])+'\',\''+s[2]+'\')"><div class="cv im-'+s[2]+'"></div><div class="n"><b>'+s[0]+'</b><span>'+s[1]+'</span></div></div>'}).join("")+"</section>"}
+if(songs.length){h+='<section class="box"><h3>Bài hát</h3>'+songs.map(function(track){
+  var args=[track.t,track.a,track.c].map(function(value){return JSON.stringify(value)}).join(",");
+  return '<div class="row" onclick="setNowPlaying('+escHtml(args)+')"><div class="cv im-'+escHtml(track.c)+'"></div><div class="n"><b>'+escHtml(track.t)+'</b><span>'+escHtml(track.a)+'</span></div></div>';
+}).join("")+"</section>"}
 if(pls.length){h+='<section class="box"><h3>Album / Playlist</h3><div class="pgrid">'+pls.map(function(x){var p=x[0],i=x[1];return '<div onclick="playlist(SEARCH_PLAYLISTS['+i+'][0],SEARCH_PLAYLISTS['+i+'][1],SEARCH_PLAYLISTS['+i+'][2],SEARCH_PLAYLISTS['+i+'][3])"><i class="im-'+p[2]+'"></i><b>'+p[0]+'</b><span>'+p[1]+'</span></div>'}).join("")+"</div></section>"}
 if(artists.length){h+='<section class="box"><h3>Nghệ sĩ</h3><div class="ar">'+artists.map(function(a){return '<div onclick="artist(\''+esc(a[0])+'\',\''+a[1]+'\')"><i class="im-'+a[1]+'"></i>'+a[0]+'</div>'}).join("")+"</div></section>"}
 r.innerHTML=h}
@@ -84,7 +87,7 @@ document.querySelectorAll(".payfields").forEach(function(f){f.hidden=true});
 document.getElementById("pay-"+m).hidden=false}
 var isPremium=false;
 function fieldErr(id,msg){var i=document.getElementById(id),e=document.getElementById(id+"-err");
-i.classList.remove("bad");void i.offsetWidth;i.classList.add("bad");i.setAttribute("aria-invalid","true");e.textContent=msg;e.classList.add("show")}
+i.classList.remove("bad");void i.offsetWidth;i.classList.add("bad");i.setAttribute("aria-invalid","true");mjIconText(e,"warning",msg);e.classList.add("show")}
 function fieldOk(id){var i=document.getElementById(id),e=document.getElementById(id+"-err");i.classList.remove("bad");i.removeAttribute("aria-invalid");e.classList.remove("show")}
 function normPhone(v){v=v.replace(/[\s.\-]/g,"");if(/^\+84\d{9}$/.test(v))return "0"+v.slice(3);if(/^84\d{9}$/.test(v))return "0"+v.slice(2);return v}
 /* mỗi hàm check trả về true nếu hợp lệ, ngược lại hiện chữ đỏ và trả về false */
@@ -124,7 +127,7 @@ function closeSuccess(){document.getElementById("successModal").setAttribute("hi
 
 function setPremium(v){isPremium=v;try{localStorage.setItem("mj-premium",v?"1":"0")}catch(e){}var btn=document.getElementById("premiumCta");
 btn.classList.toggle("ispro",!!v);
-btn.innerHTML=v?"👑 Premium":'★ <span class="ctat">Nâng cấp </span>Premium';
+btn.innerHTML=v?mjIcon("crown")+" Premium":mjIcon("star")+' <span class="ctat">Nâng cấp </span>Premium';
 btn.title=v?"Premium":"Nâng cấp Premium";
 btn.setAttribute("aria-label",btn.title);
 refreshPremiumPlanUI()}
@@ -155,7 +158,7 @@ var until=yr?pAdd(new Date(),"year"):pAdd(curEnd,subInfo.period);
 var amount=per==="year"?"470.400đ":"49.000đ";
 $("pcTitle").textContent=yr?"Đổi sang gói năm?":"Gia hạn Premium?";
 $("pcLead").textContent=yr?"Bạn đang dùng gói tháng (49.000đ/tháng). Gói năm chỉ 39.200đ/tháng, thanh toán một lần.":"Thêm 1 "+(per==="year"?"năm":"tháng")+" sử dụng Premium, tính nối tiếp từ ngày hết hạn hiện tại.";
-$("pcSave").hidden=!yr;if(yr)$("pcSave").textContent="🎉 Tiết kiệm 117.600đ so với trả theo tháng (20%)";
+$("pcSave").hidden=!yr;if(yr)mjIconText($("pcSave"),"confetti","Tiết kiệm 117.600đ so với trả theo tháng (20%)");
 $("pcPlan").textContent="Premium · "+(per==="year"?"Hàng năm":"Hàng tháng");
 $("pcAmount").textContent=amount;$("pcUntil").textContent=pFmt(until);$("pcMethod").textContent=subInfo.method;
 $("pcNote").textContent=yr?"Gói năm bắt đầu tính từ hôm nay và thay thế thời gian còn lại của gói tháng hiện tại. Bạn có thể tắt tự gia hạn bất cứ lúc nào.":"Khoản thanh toán sẽ được trừ vào phương thức đã lưu ở trên.";
@@ -195,16 +198,20 @@ var GENRES={"Lofi / Study":["lofi",[["Birds Eye View","Alina Baraz","alina"],["D
 "EDM / Dance":["daft",[["Crescendolls","Daft Punk","daft"],["Saturn (Gali Remix)","SZA","sos"],["Don’t Need To Know","Galimatias","let"]]],
 "Synthwave":["cyber",[["red leather","53 Thieves","t53"],["Crescendolls","Daft Punk","daft"]]],
 "Pop":["happier",[["Like You Do","Joji","joji"],["Lonely","Mac Ayres","mac"]]],
-"Alternative":["adhd",[["Like You Do","Joji","joji"],["red leather","53 Thieves","t53"]]]};
+"Alternative":["adhd",[["Like You Do","Joji","joji"],["red leather","53 Thieves","t53"]]],
+"Neo-Soul":["genre-neo-soul",[["Lonely","Mac Ayres","mac"],["Saturn (Gali Remix)","SZA","sos"]]],
+"French House":["genre-french-house",[["Crescendolls","Daft Punk","daft"]]],
+"Indie Pop":["genre-indie-pop",[["Like You Do","Joji","joji"],["red leather","53 Thieves","t53"]]],
+"Downtempo":["genre-downtempo",[["Don’t Need To Know","Galimatias","let"],["Birds Eye View","Alina Baraz","alina"],["red leather","53 Thieves","t53"]]]};
 function genre(name){var g=GENRES[name];if(!g)return;playlist(name,"Thể loại · danh sách minh họa",g[0],g[1])}
-/* Thanh "‹ Nghệ sĩ" phía trên trang nghệ sĩ: mở từ danh sách Bạn bè thì hiện "‹ Bạn bè" và quay về trang đang xem trước đó */
+/* Liên kết quay lại phía trên trang nghệ sĩ: mở từ danh sách Bạn bè thì hiện "‹ Bạn bè" và quay về trang đang xem trước đó */
 function setArtCrumb(from,name){
   var c=document.getElementById("art-crumb"),t=document.getElementById("art-box-title"),sb=document.getElementById("art-sub"),vw=document.getElementById("view-artist");if(!c)return;
   c.dataset.back=from||"";
   if(vw)vw.classList.toggle("is-friend",!!from);                                  /* bạn bè: không có "người nghe hàng tháng", không có cột lượt nghe */
   if(sb)sb.textContent=from?"Bạn bè trên MeloJam":"2.4 triệu người nghe hàng tháng";
-  if(from){c.innerHTML="‹ <b>Bạn bè</b>";c.onclick=function(){nav(from)};if(t)t.textContent="Nhạc nghe gần đây của "+name}
-  else{c.innerHTML="‹ <b>Nghệ sĩ</b>";c.onclick=function(){nav("artists")};if(t)t.textContent="Bài hát nổi bật"}
+  if(from){c.innerHTML=mjIcon("chevron-left")+" <b>Bạn bè</b>";c.onclick=function(){nav(from)};if(t)t.textContent="Nhạc nghe gần đây của "+name}
+  else{c.innerHTML=mjIcon("chevron-left")+" <b>Nghệ sĩ</b>";c.onclick=function(){nav("artists")};if(t)t.textContent="Bài hát nổi bật"}
 }
 function artist(name,img){setArtCrumb();document.getElementById("art-name").textContent=name;document.getElementById("art-img").className="rnd im-"+img;
 var L=mjByArtist(name),tr=L.length?L.map(function(x){return [x.t,x.a,x.c]}):[["Bản hit #1",name,img],["Bản hit #2",name,"let"],["Bản hit #3",name,"little"]];
@@ -250,16 +257,17 @@ var FRIEND_RECENT={
 };
 /* Bio minh hoạ của bạn bè (hiện ở dòng dưới tên) */
 var FRIEND_BIO={
-  "Toàn Phạm":"Mê nhạc chill, cà phê sáng và những buổi chiều không deadline ☕",
-  "Gia To":"Nghe nhạc để sống chậm lại. Playlist là nhật ký của mình 🎧",
-  "Minh Khuê":"Học bài cùng lofi, ngủ gật cùng lofi 📚 Đừng gọi mình lúc đang nghe nhạc!",
-  "Đức Anh":"Gym, game và bass nặng. Không có nhạc là không có động lực 💪",
-  "Hải Đăng":"Lái xe một mình, mở nhạc thật to, đi đâu cũng được 🚗"
+  "Toàn Phạm":["Mê nhạc chill, cà phê sáng và những buổi chiều không deadline","coffee"],
+  "Gia To":["Nghe nhạc để sống chậm lại. Playlist là nhật ký của mình","headphones"],
+  "Minh Khuê":["Học bài cùng lofi, ngủ gật cùng lofi. Đừng gọi mình lúc đang nghe nhạc!","books"],
+  "Đức Anh":["Gym, game và bass nặng. Không có nhạc là không có động lực","dumbbell"],
+  "Hải Đăng":["Lái xe một mình, mở nhạc thật to, đi đâu cũng được","car"]
 };
 function friend(name,img){
   var v=document.querySelector(".view.on"),back=(v&&v.id&&v.id!=="view-artist")?v.id.replace(/^view-/,""):"home";
   artist(name,img);setArtCrumb(back,name);syncTabbar("artist");
-  var sb=document.getElementById("art-sub");if(sb)sb.textContent=FRIEND_BIO[name]||"Bạn bè trên MeloJam";
+  var sb=document.getElementById("art-sub");var bio=FRIEND_BIO[name]||["Bạn bè trên MeloJam"];
+  if(sb)mjIconText(sb,bio[1],bio[0],"after");
   var L=FRIEND_RECENT[name]||FRIEND_RECENT["Toàn Phạm"],q=function(x){return String(x).replace(/'/g,"")};
   document.getElementById("art-tracks").innerHTML=L.map(function(s,i){
     return '<div class="row" onclick="setNowPlaying(\''+q(s[0])+'\',\''+q(s[1])+'\',\''+s[2]+'\')"><div class="cv im-'+s[2]+'"></div><div class="n"><b>'+s[0]+'</b><span>'+s[1]+'</span></div><em>'+mjDur(s[0],s[1])+'</em></div>'}).join("");

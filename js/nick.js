@@ -46,7 +46,7 @@ function get(){try{var u=JSON.parse(localStorage.getItem("mj-auth")||"null");ret
 var inp=$("pNick"),hint=$("hNick");
 function syncLock(){
   if(!inp||!hint)return;var L=lock();
-  if(L.locked){inp.disabled=true;hint.className="fhint lock";hint.textContent="🔒 Bạn vừa đổi tên người dùng. Có thể đổi lại sau "+L.days+" ngày (từ "+fmt(L.until)+")."}
+  if(L.locked){inp.disabled=true;hint.className="fhint lock";mjIconText(hint,"lock","Bạn vừa đổi tên người dùng. Có thể đổi lại sau "+L.days+" ngày (từ "+fmt(L.until)+").")}
   else{inp.disabled=false;hint.className="fhint";hint.textContent=base}
 }
 if(inp&&hint){
@@ -56,7 +56,7 @@ if(inp&&hint){
     var pos=inp.selectionStart,c=clean(inp.value);if(c!==inp.value){inp.value=c;try{inp.setSelectionRange(pos,pos)}catch(e){}}
     var m=check(c,get());
     hint.classList.toggle("ok",!m&&!!c);hint.classList.toggle("no",!!m&&!!c);
-    hint.textContent=!c?base:(m?m:"✓ @"+c+" dùng được"+(c!==get()?" · Sau khi lưu, 30 ngày nữa mới đổi lại được.":""));
+    mjIconText(hint,c&&!m?"check":null,!c?base:m||"@"+c+" dùng được"+(c!==get()?" · Sau khi lưu, 30 ngày nữa mới đổi lại được.":""));
   });
   inp.addEventListener("blur",function(){if(!inp.value){hint.className="fhint";hint.textContent=base}});
 }

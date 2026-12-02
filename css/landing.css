@@ -125,7 +125,6 @@ body.guest .app,body.guest .tabbar,body.guest .player,body.guest #payModal,body.
 /* Lỗi từng ô + màn hình thành công */
 #authModal .field .ferr{margin:6px 0 0;font-size:12.5px;font-weight:600;line-height:1.4;color:var(--red);display:none}
 #authModal .field .ferr.show{display:block;animation:ferrIn .22s ease}
-#authModal .field .ferr.show::before{content:"⚠";margin-right:5px}
 #authModal .field input.bad{border-color:var(--red);background:var(--errbg);animation:fshake .3s}
 #authModal .field input.bad:focus{outline:2px solid var(--red);outline-offset:1px}
 @keyframes ferrIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
@@ -148,7 +147,6 @@ body.guest .app,body.guest .tabbar,body.guest .player,body.guest #payModal,body.
 
 #view-acc-info .field .ferr{margin:6px 0 0;font-size:12.5px;font-weight:600;line-height:1.4;color:var(--red);display:none}
 #view-acc-info .field .ferr.show{display:block;animation:ferrIn .22s ease}
-#view-acc-info .field .ferr.show::before{content:"⚠";margin-right:5px}
 #view-acc-info .field input.bad{border-color:var(--red);background:var(--errbg);animation:fshake .3s}
 
 #logoutModal.modalbg{z-index:95}
@@ -248,7 +246,6 @@ body.guest .app,body.guest .tabbar,body.guest .player,body.guest #payModal,body.
 
 #view-acc-pass .field .ferr{margin:6px 0 0;font-size:12.5px;font-weight:600;line-height:1.4;color:var(--red);display:none}
 #view-acc-pass .field .ferr.show{display:block}
-#view-acc-pass .field .ferr.show::before{content:"⚠";margin-right:5px}
 #view-acc-pass .field input.bad{border-color:var(--red);background:var(--errbg)}
 [role="button"]:focus-visible{outline:2px solid var(--pr);outline-offset:2px}
 

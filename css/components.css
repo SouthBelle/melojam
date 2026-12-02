@@ -15,8 +15,8 @@
   .art:hover{transform:scale(1.02);box-shadow:0 8px 20px -8px rgba(17,24,39,.3)}
   .right .np #npn .np-t:hover,.right .np #npn .np-t:focus-visible{color:inherit;background-size:100% 1.5px}
   .right .np #npn .np-a:hover,.right .np #npn .np-a:focus-visible{color:var(--pr);background-size:100% 1.5px}
-  .right .np #npHeart:hover{transform:scale(1.18);color:#ef7d7f;background:var(--dngbg)}
-  .right .np #npHeart.on:hover{color:var(--red);background:var(--dngbg)}
+  .right .np #npHeart:hover{transform:scale(1.18);background:var(--dngbg)}
+  .right .np #npHeart:not(.on):hover{color:#ef7d7f}
   .right .np #npHeart:active{transform:scale(.92);transition-duration:.1s}
 }
 @media(prefers-reduced-motion:reduce){.right .np #npn .np-t,.right .np #npn .np-a,.right .np #npHeart,.art{transition-duration:.01ms!important}.art:hover{transform:none}.right .np #npHeart.on{animation:none}}
