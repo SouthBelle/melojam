@@ -3,16 +3,22 @@ function mjTrack(t,a){t=mjNorm(t);a=mjNorm(a);for(var i=0;i<MJ_TRACKS.length;i++
 function mjFmt(sec){sec=Math.round(sec);return Math.floor(sec/60)+":"+("0"+(sec%60)).slice(-2)}
 function mjDur(t,a,fb){var x=mjTrack(t,a);return x?mjFmt(x.d):(fb||"3:30")}
 function mjByArtist(a){a=mjNorm(a);return MJ_TRACKS.filter(function(x){return mjNorm(x.a)===a})}
-var C=["Học tập","Làm việc","Tập luyện","Lái xe","Nghỉ ngơi","Chiều mưa"];
+var C=["Học tập","Làm việc","Tập luyện","Lái xe","Nghỉ ngơi","Chiều mưa","Buồn","Vui vẻ","Party","Cà phê","Lãng mạn","Du lịch"];
 var S={
 "Học tập":[["Birds Eye View","Alina Baraz","alina"],["Don’t Need To Know","Galimatias","let"],["Lonely","Mac Ayres","mac"]],
 "Làm việc":[["Lonely","Mac Ayres","mac"],["Don’t Need To Know","Galimatias","let"],["Birds Eye View","Alina Baraz","alina"],["Like You Do","Joji","joji"]],
 "Tập luyện":[["Crescendolls","Daft Punk","daft"],["red leather","53 Thieves","t53"],["Saturn (Gali Remix)","SZA","sos"]],
 "Lái xe":[["Crescendolls","Daft Punk","daft"],["red leather","53 Thieves","t53"],["Don’t Need To Know","Galimatias","let"],["Saturn (Gali Remix)","SZA","sos"]],
 "Nghỉ ngơi":[["Like You Do","Joji","joji"],["Lonely","Mac Ayres","mac"],["Birds Eye View","Alina Baraz","alina"]],
-"Chiều mưa":[["Lonely","Mac Ayres","mac"],["Like You Do","Joji","joji"],["Saturn (Gali Remix)","SZA","sos"]]
+"Chiều mưa":[["Lonely","Mac Ayres","mac"],["Like You Do","Joji","joji"],["Saturn (Gali Remix)","SZA","sos"]],
+"Buồn":[["Lonely","Mac Ayres","mac"],["Like You Do","Joji","joji"],["Birds Eye View","Alina Baraz","alina"]],
+"Vui vẻ":[["Saturn (Gali Remix)","SZA","sos"],["Crescendolls","Daft Punk","daft"],["Don’t Need To Know","Galimatias","let"]],
+"Party":[["Crescendolls","Daft Punk","daft"],["red leather","53 Thieves","t53"],["Saturn (Gali Remix)","SZA","sos"]],
+"Cà phê":[["Birds Eye View","Alina Baraz","alina"],["Don’t Need To Know","Galimatias","let"],["Lonely","Mac Ayres","mac"]],
+"Lãng mạn":[["Birds Eye View","Alina Baraz","alina"],["Like You Do","Joji","joji"],["Saturn (Gali Remix)","SZA","sos"]],
+"Du lịch":[["Don’t Need To Know","Galimatias","let"],["red leather","53 Thieves","t53"],["Crescendolls","Daft Punk","daft"],["Saturn (Gali Remix)","SZA","sos"]]
 };
-var WHY={"Học tập":"Nhịp chậm, ít lời để bạn tập trung lâu hơn.","Làm việc":"Giai điệu đều và nhẹ, không làm bạn phân tâm.","Tập luyện":"Nhịp nhanh, bass mạnh để giữ nhịp chạy.","Lái xe":"Những bản nhạc dễ chìm vào trên đường dài.","Nghỉ ngơi":"Giọng hát êm và tiết tấu chậm để thả lỏng.","Chiều mưa":"Âm sắc ấm, trầm lắng hợp một chiều mưa."};
+var WHY={"Học tập":"Nhịp chậm, ít lời để bạn tập trung lâu hơn.","Làm việc":"Giai điệu đều và nhẹ, không làm bạn phân tâm.","Tập luyện":"Nhịp nhanh, bass mạnh để giữ nhịp chạy.","Lái xe":"Những bản nhạc dễ chìm vào trên đường dài.","Nghỉ ngơi":"Giọng hát êm và tiết tấu chậm để thả lỏng.","Chiều mưa":"Âm sắc ấm, trầm lắng hợp một chiều mưa.","Buồn":"Giai điệu chậm và giọng hát day dứt, để cảm xúc được thả ra nhẹ nhàng.","Vui vẻ":"Tiết tấu tươi và giai điệu rộn ràng giúp tâm trạng bay lên.","Party":"Nhịp dance mạnh, bass dày để cả nhóm cùng quẩy.","Cà phê":"Âm thanh ấm, thư thả, hợp một ly cà phê và góc quán yên tĩnh.","Lãng mạn":"Giọng hát mượt và nhịp chậm cho những buổi tối bên nhau.","Du lịch":"Những bản nhạc mở rộng không gian cho chuyến đi và những chân trời mới."};
 var ctx="Học tập",cur=["Like You Do","Joji","joji"],playing=false;
 var PLAY_ICON='<path d="M8 5v14l11-7z"/>',PAUSE_ICON='<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
 
@@ -21,11 +27,9 @@ function chips(id,arr,get,set){var e=document.getElementById(id);
 if(e.children.length!==arr.length){e.innerHTML="";arr.forEach(function(k){var b=document.createElement("button");b.className="chip";b.textContent=k;b.onclick=function(){set(k);draw()};e.appendChild(b)})}
 Array.prototype.forEach.call(e.children,function(b,i){b.classList.toggle("on",get()===arr[i])})}
 function draw(){chips("ctxs",C,function(){return ctx},function(k){ctx=k})}
-function guess(t){t=t.toLowerCase();var c=[["học","Học tập"],["làm việc","Làm việc"],["tập","Tập luyện"],["gym","Tập luyện"],["lái xe","Lái xe"],["ngủ","Nghỉ ngơi"],["nghỉ","Nghỉ ngơi"],["mưa","Chiều mưa"]];c.some(function(x){if(t.indexOf(x[0])>-1){ctx=x[1];return true}});draw()}
+function guess(t){t=t.toLowerCase();var c=[["học","Học tập"],["làm việc","Làm việc"],["tập","Tập luyện"],["gym","Tập luyện"],["lái xe","Lái xe"],["ngủ","Nghỉ ngơi"],["nghỉ","Nghỉ ngơi"],["mưa","Chiều mưa"],["buồn","Buồn"],["vui","Vui vẻ"],["party","Party"],["tiệc","Party"],["quẩy","Party"],["cà phê","Cà phê"],["cafe","Cà phê"],["coffee","Cà phê"],["yêu","Lãng mạn"],["hẹn hò","Lãng mạn"],["du lịch","Du lịch"],["đi chơi","Du lịch"]];c.some(function(x){if(t.indexOf(x[0])>-1){ctx=x[1];return true}});draw()}
 
 function go(){var q=document.getElementById("q").value.trim();if(q)guess(q);var r=document.getElementById("res");r.hidden=false;
-r.classList.remove("sg-in");r.innerHTML='<div class="load"><div class="wave"><s></s><s></s><s></s><s></s><s></s></div>Đang tìm gợi ý phù hợp với ngữ cảnh...</div>';
-r.scrollIntoView({behavior:"smooth",block:"nearest"});
 setTimeout(function(){var L=S[ctx],h='<h3>Gợi ý cho hoàn cảnh: '+ctx+'</h3><div class="why">'+(WHY[ctx]||"")+'</div>';
 L.forEach(function(s,i){h+='<div class="row sg-row" style="--i:'+i+'" onclick="play('+i+')" id="r'+i+'"><div class="cv im-'+s[2]+'"></div><div class="n"><b>'+s[0]+'</b><span>'+s[1]+'</span></div><em>'+mjDur(s[0],s[1])+'</em></div>'});
 h+='<div class="acts"><button class="btn" onclick="play(0)">▶ Nghe ngay</button><button class="btn o" id="sgSave" data-ctx="'+ctx+'" onclick="saveSuggest(this)">'+(window.MJPlaylists&&MJPlaylists.hasSuggest(ctx)?'✓ Đã lưu vào thư viện':'Lưu vào thư viện')+'</button><button class="btn o" onclick="go()">Gợi ý lại</button></div>';r.classList.remove("sg-in");r.style.setProperty("--n",L.length);r.innerHTML=h;void r.offsetWidth;r.classList.add("sg-in")},1100)}
@@ -63,7 +67,7 @@ if(pls.length){h+='<section class="box"><h3>Album / Playlist</h3><div class="pgr
 if(artists.length){h+='<section class="box"><h3>Nghệ sĩ</h3><div class="ar">'+artists.map(function(a){return '<div onclick="artist(\''+esc(a[0])+'\',\''+a[1]+'\')"><i class="im-'+a[1]+'"></i>'+a[0]+'</div>'}).join("")+"</div></section>"}
 r.innerHTML=h}
 
-var views=["home","search","suggest","genre","artists","artist","playlist","library","account","acc-info","acc-context","acc-pass","recent","favorites","friends","premium"];
+var views=["home","search","suggest","genre","artists","artist","playlist","library","account","offline","acc-info","acc-context","acc-pass","recent","favorites","friends","premium"];
 var billingPeriod="month";
 function setBilling(period,btn){billingPeriod=period;document.querySelectorAll("#premiumBilling .chip").forEach(function(c){c.classList.remove("on")});btn.classList.add("on");
 document.getElementById("premiumPrice").innerHTML=period==="year"?'39.200đ<span>/tháng, thanh toán 470.400đ/năm</span>':'49.000đ<span>/tháng</span>'}
@@ -119,8 +123,10 @@ function openSuccess(planTxt){document.getElementById("successPlan").textContent
 function closeSuccess(){document.getElementById("successModal").setAttribute("hidden","")}
 
 function setPremium(v){isPremium=v;try{localStorage.setItem("mj-premium",v?"1":"0")}catch(e){}var btn=document.getElementById("premiumCta");
-if(v){btn.innerHTML="👑 Premium";btn.classList.add("ispro");btn.onclick=function(){nav("premium")}}
-else{btn.innerHTML='★ <span class="ctat">Nâng cấp </span>Premium';btn.classList.remove("ispro");btn.onclick=function(){nav("premium")}}
+btn.classList.toggle("ispro",!!v);
+btn.innerHTML=v?"👑 Premium":'★ <span class="ctat">Nâng cấp </span>Premium';
+btn.title=v?"Premium":"Nâng cấp Premium";
+btn.setAttribute("aria-label",btn.title);
 refreshPremiumPlanUI()}
 var subInfo=null;
 function saveSub(){try{localStorage.setItem("mj-sub",JSON.stringify(subInfo))}catch(e){}}
@@ -170,7 +176,7 @@ if(isPremium){renderActivePlan();return}
 if(!freeBtn||!proBtn)return;
 proBtn.textContent="Nâng cấp ngay";proBtn.removeAttribute("disabled");proBtn.onclick=openPay;
 freeBtn.textContent="Gói hiện tại";freeBtn.setAttribute("disabled","");freeBtn.onclick=null}
-var navSideKey={artist:"artists",playlist:"home","acc-info":"account","acc-context":"account","acc-pass":"account"};
+var navSideKey={artist:"artists",playlist:"home",offline:"account","acc-info":"account","acc-context":"account","acc-pass":"account"};
 function nav(v,arg){views.forEach(function(x){document.getElementById("view-"+x).classList.toggle("on",x===v)});
 var base=navSideKey[v]||v;
 var key=arg?(base+":"+arg):base;
@@ -180,7 +186,7 @@ if(v==="library")libSetTab("list");
 document.getElementById("tab-nhac").classList.add("on");
 syncTabbar(v);
 }
-var TAB_OF={home:"home",search:"home",genre:"home",artists:"home",artist:"home",playlist:"home",suggest:"suggest",library:"library",recent:"library",favorites:"favorites",friends:"friends",account:"account","acc-info":"account","acc-context":"account","acc-pass":"account",premium:"account"};
+var TAB_OF={home:"home",search:"home",genre:"home",artists:"home",artist:"home",playlist:"home",suggest:"suggest",library:"library",recent:"library",favorites:"favorites",friends:"friends",account:"account",offline:"account","acc-info":"account","acc-context":"account","acc-pass":"account",premium:"account"};
 function syncTabbar(v){var t=TAB_OF[v]||"home";
   if(v==="artist"){var ac=document.getElementById("art-crumb");if(ac&&ac.dataset.back==="friends")t="friends"}   /* đang xem hồ sơ một người bạn (mở từ trang Bạn bè): tab Bạn bè vẫn sáng */
  document.querySelectorAll("#tabbar button").forEach(function(b){var on=b.dataset.tab===t;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")})}
@@ -304,7 +310,10 @@ function shuffleOn(){var b=document.querySelector(".ctl span:first-child");retur
 function restart(){pos=0;shownSec=-1;last=performance.now();if(useAudio){try{au.currentTime=0}catch(e){}}render()}
 function replay(){playing=true;setIcon();restart();sync()}                /* phát lại từ đầu (lặp 1 bài / lặp danh sách 1 bài) */
 function applySeek(){if(useAudio){try{au.currentTime=Math.max(0,Math.min(pos,Math.max(0,dur-0.05)))}catch(e){}}}
+function savedSource(tr){return window.MJOffline&&MJOffline.source(tr.k)}
 function audioSync(){                                                      /* đồng bộ trạng thái phát / tạm dừng với file mp3 */
+  var local=playing&&curTrack&&savedSource(curTrack);
+  if(local&&au.getAttribute("src")!==local){au.src=local;useAudio=true;applySeek()}
   if(!useAudio)return;
   if(playing){
     var pr;try{pr=au.play()}catch(e){pr=null}
@@ -386,10 +395,11 @@ function load(title,sub,img){
   var tr=mjTrack(title,sub);
   if(tr){                                                       /* bài có file mp3 thật: thời lượng = thời lượng file */
     useAudio=true;curTrack=tr;dur=tr.d;
-    if(au.getAttribute("data-k")===tr.k){try{au.currentTime=0}catch(e){}}
-    else{au.src=tr.src;au.setAttribute("data-k",tr.k)}
+    var src=savedSource(tr)||tr.src;
+    if(au.getAttribute("data-k")===tr.k&&au.getAttribute("src")===src){try{au.currentTime=0}catch(e){}}
+    else{au.src=src;au.setAttribute("data-k",tr.k)}
   }else{                                                        /* chưa có file: giả lập như trước */
-    useAudio=false;try{au.pause()}catch(e){}au.removeAttribute("src");au.removeAttribute("data-k");
+    useAudio=false;curTrack=null;try{au.pause()}catch(e){}au.removeAttribute("src");au.removeAttribute("data-k");
     var h=0;for(var i=0;i<title.length;i++)h=(h*31+title.charCodeAt(i))%151;dur=150+h;
   }
   pos=0;shownSec=-1;durEl.textContent=fmtTot(dur);render();sync();markPlaying();
@@ -470,7 +480,13 @@ decorate();
 /* ===== Lịch sử điều hướng: quay lại / tiến tới ===== */
 var _nav=window.nav,H={st:[{v:"home",arg:""}],i:0,busy:false},DYN={playlist:1,artist:1,search:1};
 var $=function(i){return document.getElementById(i)},mainEl=function(){return document.querySelector(".main")};
-function grab(e){if(!DYN[e.v])return;e.html=$("view-"+e.v).innerHTML;if(e.v==="playlist")e.pl=window._curPL;if(e.v==="search")e.q=$("gsearch").value}
+ function grab(e){
+   if(!DYN[e.v])return;
+   var view=$("view-"+e.v);
+   e.html=window.mjSourceHtml?window.mjSourceHtml(view):view.innerHTML;
+   if(e.v==="playlist")e.pl=window._curPL;
+   if(e.v==="search")e.q=$("gsearch").value;
+ }
 function leave(){var c=H.st[H.i];if(!c)return;c.scroll=mainEl().scrollTop;if(c.v==="search")grab(c)}
 function update(){var b=$("navBack"),f=$("navFwd");if(b)b.disabled=H.i<=0;if(f)f.disabled=H.i>=H.st.length-1}
 window.nav=function(v,arg){
@@ -539,10 +555,21 @@ window.MJVOL={get:function(){return level},set:set};
 paint();requestAnimationFrame(function(){requestAnimationFrame(function(){icon.classList.remove("noanim")})});
 
 /* placeholder ô tìm kiếm ngắn hơn khi màn hình hẹp */
-var gs=$("gsearch");function ph(){if(gs)gs.placeholder=window.innerWidth<900?"Bạn muốn nghe gì?":"Bạn muốn phát nhạc gì?"}
+var gs=$("gsearch");function ph(){if(gs)gs.placeholder=window.innerWidth<1050?"Tìm kiếm":"Bạn muốn phát nhạc gì?"}
 ph();window.addEventListener("resize",ph);
+
+var prefs=document.querySelector(".top-prefs");
+var wideHeader=matchMedia("(min-width:1100px), (min-width:840px) and (min-height:501px)");
+function syncHeaderPrefs(){prefs.open=wideHeader.matches}
+syncHeaderPrefs();
+if(wideHeader.addEventListener)wideHeader.addEventListener("change",syncHeaderPrefs);else if(wideHeader.addListener)wideHeader.addListener(syncHeaderPrefs);
+document.addEventListener("click",function(e){
+  if(!wideHeader.matches&&prefs.open&&!prefs.contains(e.target))prefs.open=false;
+});
 })();
 draw();
 (function(){var r=document.documentElement;
 function s(){r.style.setProperty("--appH",window.innerHeight+"px")}
 if(!(window.CSS&&CSS.supports&&CSS.supports("height","100dvh"))){s();window.addEventListener("resize",s);window.addEventListener("orientationchange",s)}})();
+
+

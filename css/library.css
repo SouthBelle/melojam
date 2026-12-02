@@ -13,15 +13,6 @@
 @media(prefers-reduced-motion:reduce){.row .heart.pop,.right .np #npHeart.pop{animation:none}.row.leaving{transition:none}}
 
 /* ===================== TAB BẠN BÈ (mobile) + trang danh sách bạn bè ===================== */
-#view-friends .frow{cursor:pointer;align-items:center}
-#view-friends .frow .cv{border-radius:50%;width:48px;height:48px}
-#view-friends .frow .n b{font-size:14.5px}
-#view-friends .frow .n span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#view-friends .frow .fplay{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:var(--pr2);color:var(--pr);display:grid;place-items:center;cursor:pointer;font-size:13px;padding:0 0 0 2px;transition:transform .12s,background .15s,color .15s}
-#view-friends .frow .fplay:hover{background:var(--pr);color:#fff;transform:scale(1.06)}
-#view-friends .frow .fplay:active{transform:scale(.94)}
-#view-friends .frow .chev{font-style:normal;color:var(--mu);font-size:20px;line-height:1;margin-left:4px}
-@media(max-width:480px){#view-friends .frow .chev{display:none}}   /* màn nhỏ: bỏ mũi tên để dòng "Vừa nghe" hiện được nhiều chữ hơn */
 
 /* ===================== THANH TAB CHỈ CÓ BIỂU TƯỢNG (mobile) =====================
    Nhãn chữ được ẩn về mặt hiển thị nhưng vẫn còn cho trình đọc màn hình (kèm aria-label + title). */
@@ -45,6 +36,14 @@
 
 /* Lịch sử nghe (Gần đây) */
 .hist-actions{display:flex;justify-content:center;margin:22px 0 8px}
+
+/* Bài đã tải về */
+.offline-mark{display:grid;place-items:center;flex:none;width:20px;height:20px;color:#15803d}
+.offline-mark svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nps-ic.offline-download.on{color:#15803d}
+.nps-ic.offline-download:disabled,.np-perks .dl:disabled{opacity:.55;cursor:progress}
+html[data-theme=dark] :is(.offline-mark,.nps-ic.offline-download.on){color:#6ee7a7}
+#offEmpty .fav-ic{color:var(--pr)}
 
 /* ===================== TẠO PLAYLIST (nút + ở Thư viện bên phải) ===================== */
 .right h4 .rc-tools{display:flex;align-items:center;gap:10px;cursor:default}

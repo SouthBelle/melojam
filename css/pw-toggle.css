@@ -1,0 +1,13 @@
+/* ===== Nút con mắt hiện/ẩn mật khẩu ===== */
+.pw-wrap{position:relative;display:block}
+.pw-wrap>input{padding-right:46px!important}
+input[type="password"]::-ms-reveal,input[type="password"]::-ms-clear{display:none}
+.pw-eye{position:absolute;top:50%;right:8px;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:none;color:var(--mu);display:grid;place-items:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s,background-color .2s,transform .12s}
+.pw-eye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pw-eye svg{animation:pwIn .25s ease}
+@keyframes pwIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+.pw-eye.on{color:var(--pr)}
+.pw-eye:active{transform:translateY(-50%) scale(.88)}
+.pw-eye:focus-visible{outline:2px solid var(--pr);outline-offset:1px}
+@media(hover:hover) and (pointer:fine){.pw-eye:hover{color:var(--pr);background:var(--soft)}}
+@media(prefers-reduced-motion:reduce){.pw-eye svg{animation:none}.pw-eye{transition:none}}

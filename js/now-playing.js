@@ -39,7 +39,7 @@ function copyLink(url,s){
   else done(legacyCopy(url));
 }
 window.shareSong=function(song){
-  var s=song||curSong(),url=shareUrl(s),text='Nghe "'+s.title+'"'+(s.sub?" – "+s.sub:"")+" trên MeloJam";
+  var s=song||curSong(),url=shareUrl(s),text=window.mjT('Nghe "{title}"{artist} trên MeloJam',{title:s.title,artist:s.sub?" – "+s.sub:""});
   var touch=window.matchMedia&&matchMedia("(pointer:coarse)").matches;
   if(touch&&navigator.share){
     navigator.share({title:s.title+" · MeloJam",text:text,url:url}).catch(function(err){if(err&&err.name==="AbortError")return;copyLink(url,s)});

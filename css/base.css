@@ -95,7 +95,14 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:'Geologica',syste
 .nitem span{display:block;font-size:12px;color:var(--mu);margin-top:2px;line-height:1.35}
 .crumb{color:var(--mu);font-size:13px;margin:-6px 0 14px;cursor:pointer}.crumb b{color:var(--tx);font-weight:600}
 .view{display:none}.view.on{display:block}
-.gtile{border-radius:16px;padding:18px;color:#fff;font-weight:700;font-size:15px;cursor:pointer;aspect-ratio:2/1;display:flex;align-items:flex-end}
+.gtile{border-radius:16px;padding:18px;color:#fff;font-weight:700;font-size:15px;cursor:pointer;aspect-ratio:2/1;display:flex;align-items:flex-end;
+  background-color:var(--genre-color);background-image:linear-gradient(0deg,rgba(8,12,22,.78),rgba(8,12,22,.42) 36%,transparent 72%),var(--genre-image);background-position:center;background-size:cover;background-repeat:no-repeat;text-shadow:0 1px 4px rgba(0,0,0,.75)}
+.genre-lofi-study{--genre-color:#1c3652;--genre-image:url("../assets/img/genres/lofi-study.jpg")}
+.genre-rnb-soul{--genre-color:#16433c;--genre-image:url("../assets/img/genres/rnb-soul.jpg")}
+.genre-edm-dance{--genre-color:#862e17;--genre-image:url("../assets/img/genres/edm-dance.jpg")}
+.genre-synthwave{--genre-color:#332264;--genre-image:url("../assets/img/genres/synthwave.jpg")}
+.genre-pop{--genre-color:#722143;--genre-image:url("../assets/img/genres/pop.jpg")}
+.genre-alternative{--genre-color:#384554;--genre-image:url("../assets/img/genres/alternative.jpg")}
 .ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .agrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.agrid div{text-align:center;cursor:pointer}.agrid i{display:block;aspect-ratio:1;border-radius:50%;margin-bottom:8px}
 .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.pgrid.hide,.agrid.hide{display:none}.pgrid div{cursor:pointer}.pgrid i{display:block;aspect-ratio:1;border-radius:14px;margin-bottom:8px}.pgrid b{display:block;font-size:13px}.pgrid span{color:var(--mu);font-size:12px}
@@ -124,7 +131,9 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:'Geologica',syste
 .side{border-right:1px solid var(--line);padding:16px 20px;overflow:auto}
 .side h6{margin:26px 0 10px;padding-top:16px;font-size:11px;font-weight:800;color:var(--mu);letter-spacing:1px;text-transform:uppercase;border-top:1px solid var(--line)}
 .side h6:first-child{margin-top:2px;padding-top:0;border-top:0}
-.side a{display:block;padding:6px 0;font-weight:500;cursor:pointer}
+.side a{display:flex;align-items:center;gap:9px;padding:6px 0;font-weight:500;cursor:pointer}
+.side a>span{min-width:0;overflow-wrap:anywhere}
+.side .side-icon{display:block;flex:none;width:18px;height:18px;color:var(--pr);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .side a.on{color:var(--pr)}
 .side a.new{color:var(--pr);font-weight:600}
 .side a small{background:var(--pr);color:#fff;border-radius:6px;padding:1px 5px;font-size:10px;margin-left:4px}

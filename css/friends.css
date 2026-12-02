@@ -1,0 +1,224 @@
+/* ===== Tab Bạn bè (đã thiết kế lại): tìm người · kết bạn · theo dõi · lời mời · khám phá ===== */
+#view-friends{max-width:none}
+#view-friends .fhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+#view-friends .fhead h2{margin:0 0 2px}
+#view-friends #friendCount{margin:0;color:var(--mu);font-size:13px}
+
+/* ô tìm kiếm */
+.fsearch{position:relative;display:flex;align-items:center;margin-bottom:14px}
+.fsearch svg{position:absolute;left:16px;width:18px;height:18px;fill:none;stroke:var(--mu);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.fsearch input{width:100%;height:48px;border:1.5px solid var(--line);border-radius:99px;background:var(--card);color:var(--tx);font:inherit;font-size:15px;padding:0 46px 0 44px;outline:0;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+.fsearch input::-webkit-search-cancel-button{display:none}
+.fsearch input:focus{border-color:var(--pr);box-shadow:0 0 0 4px rgba(47,146,247,.14)}
+.fsearch #fClear{position:absolute;right:8px;width:32px;height:32px;border:0;border-radius:50%;background:var(--soft);color:var(--tx2);cursor:pointer;font-size:14px;line-height:1}
+
+/* tab */
+.ftabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 16px;padding:0 0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ftabs::-webkit-scrollbar{display:none}
+.ftab{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--tx2);border-radius:99px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+.ftab.on{background:var(--pr);border-color:var(--pr);color:#fff}
+.fcnt{font-style:normal;font-size:11.5px;font-weight:700;min-width:20px;height:20px;padding:0 6px;border-radius:99px;display:inline-grid;place-items:center;background:var(--soft);color:var(--tx2)}
+.ftab.on .fcnt{background:rgba(255,255,255,.28);color:#fff}
+.fcnt.hot{background:var(--red);color:#fff}
+
+/* tiêu đề nhóm */
+.fsec{margin:6px 2px 10px;font-size:13px;font-weight:700;color:var(--tx2);display:flex;align-items:center;gap:8px}
+.fsec span{font-weight:600;color:var(--mu)}
+.flist-in+.fsec,.fgrid+.fsec{margin-top:22px}
+
+/* thẻ một người */
+.flist-in{display:flex;flex-direction:column;gap:10px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fcard{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:18px;background:var(--card);transition:border-color .2s,box-shadow .2s,background-color .2s}
+@media(hover:hover) and (pointer:fine){.fcard:hover{border-color:var(--line2);box-shadow:0 6px 20px rgba(17,24,39,.06)}}
+.fmain{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:12px;cursor:pointer;border-radius:12px;outline:0}
+.fmain:focus-visible{box-shadow:0 0 0 3px rgba(47,146,247,.3)}
+.fav{flex:none;width:52px;height:52px;border-radius:50%;background-size:cover;background-position:center;background-color:var(--soft)}
+.fn{min-width:0;display:flex;flex-direction:column;gap:1px}
+.fn b{font-size:15px;display:flex;align-items:center;gap:8px;min-width:0;white-space:nowrap}
+.fn small{color:var(--mu);font-size:12px}
+.fn span{color:var(--tx3);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ftag{flex:none;font-size:10.5px;font-weight:700;color:var(--pr);background:var(--pr2);padding:2px 8px;border-radius:99px}
+.facts{flex:none;display:flex;align-items:center;gap:8px}
+
+/* nút */
+.fbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 14px;border:1.5px solid var(--line2);border-radius:99px;background:var(--card);color:var(--tx);font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s,transform .12s}
+.fbtn:active{transform:scale(.96)}
+.fbtn.pri{background:var(--pr);border-color:var(--pr);color:#fff}
+.fbtn.on{background:var(--pr2);border-color:var(--pr2);color:var(--pr)}
+.fbtn.ghost{color:var(--tx2)}
+.fbtn.danger{background:var(--dngbg);border-color:var(--red);color:var(--red)}
+.fbtn.ico{width:36px;padding:0 0 0 2px;font-size:13px;background:var(--pr2);border-color:var(--pr2);color:var(--pr)}
+@media(hover:hover) and (pointer:fine){
+  .fbtn:hover{border-color:var(--pr);color:var(--pr)}
+  .fbtn.pri:hover,.fbtn.ico:hover{background:var(--pr);color:#fff;filter:brightness(1.05)}
+  .fbtn.ghost:hover{color:var(--red);border-color:var(--red)}
+  .fbtn.on:hover{border-color:var(--pr)}
+}
+.fbtn:focus-visible,.ftab:focus-visible{outline:2px solid var(--pr);outline-offset:2px}
+
+/* trạng thái rỗng */
+.fempty{text-align:center;padding:36px 18px;border:1.5px dashed var(--line2);border-radius:20px;color:var(--tx2)}
+.fempty .fe-em{font-size:38px;line-height:1}
+.fempty h3{margin:12px 0 6px;font-size:16px;color:var(--tx)}
+.fempty p{margin:0 auto 16px;max-width:360px;font-size:13.5px;line-height:1.5;color:var(--mu)}
+
+/* chấm đỏ lời mời trên thanh tab mobile */
+.tabbar button.has-badge::after{content:attr(data-badge);position:absolute;top:4px;left:calc(50% + 6px);min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--red);color:#fff;font-size:10px;font-weight:700;line-height:16px;text-align:center}
+
+/* ===== Responsive ===== */
+@media(max-width:760px){
+  .fgrid{grid-template-columns:minmax(0,1fr)}   /* minmax(0,…): không để chữ nowrap đẩy thẻ tràn ra ngoài màn hình hẹp */
+}
+@media(max-width:560px){
+  #view-friends .fhead{align-items:center}
+  #fInvite{min-height:38px;padding:0 12px}
+  #fInvite b{display:none}               /* chỉ còn icon liên kết cho gọn */
+  .fsearch input{height:46px;font-size:16px}   /* 16px: iOS không tự zoom khi focus */
+  /* thẻ: hàng trên là người, hàng dưới là các nút (full-width, dễ bấm) */
+  .fcard{flex-direction:column;align-items:stretch;gap:10px;padding:12px}
+  .fav{width:46px;height:46px}
+  .facts{width:100%}
+  .facts .fbtn{flex:1 1 0;min-width:0;padding:0 8px}
+  .facts .fbtn.ico{flex:0 0 40px;width:40px}
+  .fn b{font-size:14.5px}
+  .ftab{padding:8px 12px}
+}
+@media(max-width:360px){.facts{flex-wrap:wrap}.facts .fbtn{flex:1 1 calc(50% - 4px)}}
+@media(prefers-reduced-motion:reduce){.fbtn,.fcard,.ftab{transition:none!important}}
+
+/* ===== Tiêu đề "BẠN BÈ" ở thanh bên = lối vào tab Bạn bè ===== */
+.side h6.fr-h{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.fr-h .fr-link{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;border:0;background:none;padding:6px 0;margin:-6px 0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer;text-align:left;transition:color .2s}
+.fr-h .fr-link em{font-style:normal;font-size:16px;line-height:1;letter-spacing:0;transition:transform .2s}
+.fr-h .fr-badge{font-style:normal;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--red);color:#fff;font-size:10.5px;font-weight:700;line-height:18px;text-align:center;letter-spacing:0}
+.fr-h .fr-badge[hidden]{display:none}
+.fr-h .fr-add{flex:none;width:26px;height:26px;margin:-6px 0;border:0;border-radius:50%;background:var(--soft);color:var(--tx2);font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;letter-spacing:0;transition:background-color .2s,color .2s,transform .12s}
+.fr-h .fr-add:active{transform:scale(.92)}
+.fr-h.on .fr-link{color:var(--pr)}
+@media(hover:hover) and (pointer:fine){
+  .fr-h .fr-link:hover{color:var(--pr)}
+  .fr-h .fr-link:hover em{transform:translateX(3px)}
+  .fr-h .fr-add:hover{background:var(--pr);color:#fff}
+}
+.fr-h .fr-link:focus-visible,.fr-h .fr-add:focus-visible{outline:2px solid var(--pr);outline-offset:2px;border-radius:8px}
+@media(max-width:1099px){
+  .fr-h .fr-link{gap:4px}
+  .side .fr-link .side-icon{width:16px;height:16px}
+  .fr-h .fr-link em{display:none}
+}
+
+/* ===== Hover + hiệu ứng khi bấm ===== */
+.fbtn,.ftab,.fr-add,#fClear{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.fripple{position:absolute;border-radius:50%;background:currentColor;opacity:.22;transform:scale(0);pointer-events:none;animation:fRipple .55s ease-out forwards}
+@keyframes fRipple{to{transform:scale(1);opacity:0}}
+
+/* nút vừa bấm "nảy" lên */
+.fbtn.pop{animation:fPop .42s cubic-bezier(.34,1.56,.64,1)}
+@keyframes fPop{0%{transform:scale(.86)}55%{transform:scale(1.08)}100%{transform:scale(1)}}
+.fbtn:active,.ftab:active,.fr-add:active,#fClear:active{transform:scale(.94)}
+.fbtn.ico:active{transform:scale(.88)}
+
+/* thẻ vào / ra */
+.fanim .fcard,.fanim .fempty,.fanim .fsec{animation:fUp .38s cubic-bezier(.22,.61,.36,1) both}
+.fanim .fcard:nth-child(2){animation-delay:.04s}.fanim .fcard:nth-child(3){animation-delay:.08s}
+.fanim .fcard:nth-child(4){animation-delay:.12s}.fanim .fcard:nth-child(5){animation-delay:.16s}
+.fanim .fcard:nth-child(n+6){animation-delay:.2s}
+@keyframes fUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fcard.out{animation:fOut .24s ease-in forwards;pointer-events:none}
+@keyframes fOut{to{opacity:0;transform:translateX(24px) scale(.96)}}
+
+/* tab */
+.ftab{transition:background-color .2s,color .2s,border-color .2s,transform .12s,box-shadow .2s}
+.ftab.on{box-shadow:0 4px 14px rgba(47,146,247,.32)}
+.fcnt.hot{animation:fBadge 2.4s ease-in-out infinite}
+@keyframes fBadge{0%,88%,100%{transform:scale(1)}94%{transform:scale(1.18)}}
+
+/* thanh bên */
+.fr-h .fr-badge{animation:fBadge 2.4s ease-in-out infinite}
+.fr-h .fr-link:active em{transform:translateX(5px)}
+.fr-h .fr-add{transition:background-color .2s,color .2s,transform .2s}
+
+@media(hover:hover) and (pointer:fine){
+  .fbtn{transition:background-color .2s,color .2s,border-color .2s,transform .15s,box-shadow .2s}
+  .fbtn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(17,24,39,.12)}
+  .fbtn:active{transform:scale(.94)}
+  .fbtn.pri:hover{box-shadow:0 6px 16px rgba(47,146,247,.4)}
+  .fbtn.ico:hover{transform:scale(1.1)}
+  .fbtn.ico:active{transform:scale(.88)}
+  .fbtn.danger:hover{background:var(--red);color:#fff}
+  .ftab:hover:not(.on){background:var(--soft);border-color:var(--line2);transform:translateY(-1px)}
+  .fcard{transition:border-color .2s,box-shadow .25s,transform .25s,background-color .2s}
+  .fcard:hover{transform:translateY(-2px)}
+  .fav{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+  .fcard:hover .fav{transform:scale(1.07)}
+  .fmain:hover .fn b{color:var(--pr)}
+  .fn b{transition:color .2s}
+  .fr-h .fr-add:hover{transform:rotate(90deg) scale(1.08)}
+  #fClear:hover{background:var(--line2);color:var(--tx)}
+  #fInvite:hover{transform:translateY(-1px)}
+}
+.fsearch input{transition:border-color .2s,box-shadow .25s,transform .2s}
+.fsearch:focus-within svg{stroke:var(--pr)}
+.fsearch svg{transition:stroke .2s}
+@media(prefers-reduced-motion:reduce){
+  .fanim .fcard,.fanim .fempty,.fanim .fsec,.fbtn.pop,.fcnt.hot,.fr-h .fr-badge,.fripple{animation:none!important}
+  .fbtn:hover,.fcard:hover,.fcard:hover .fav,.fr-h .fr-add:hover{transform:none!important}
+}
+
+/* ===== Hồ sơ: thanh quan hệ + nội dung bị khoá ===== */
+.fprel{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);animation:fUp .35s both}
+.fchip{font-size:12.5px;font-weight:600;color:var(--tx2);background:var(--soft);padding:6px 12px;border-radius:99px}
+.fchip.ok{color:var(--pr);background:var(--pr2)}
+.flock{display:flex;align-items:center;gap:12px;margin:8px 0 2px;padding:14px 16px;border:1.5px dashed var(--line2);border-radius:14px;color:var(--mu)}
+.flock span{font-size:22px;line-height:1}
+.flock p{margin:0;font-size:13.5px;line-height:1.5}
+@media(max-width:560px){.fprel{flex-direction:column;align-items:stretch}.fprel .facts{width:100%}.fprel .facts .fbtn{flex:1 1 0;min-width:0;padding:0 8px}.fprel .facts .fbtn.ico{flex:0 0 40px}}
+
+/* nút + ở tiêu đề "BẠN BÈ" giống hệt nút + của "Thư viện" (.rc-add) */
+.side h6.fr-h .fr-add{width:26px;height:26px;margin:-6px 0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--pr);font:inherit;font-size:18px;font-weight:600;line-height:1;display:grid;place-items:center;padding:0 0 2px;letter-spacing:0;text-transform:none;cursor:pointer;transition:background .15s,color .15s,transform .12s,border-color .15s}
+.side h6.fr-h .fr-add:active{transform:scale(.92)}
+@media(hover:hover) and (pointer:fine){
+  .side h6.fr-h .fr-add:hover{background:var(--pr);color:#fff;border-color:var(--pr);transform:scale(1.08)}
+  .side h6.fr-h .fr-add:active{transform:scale(.92)}
+}
+
+.fprel .facts:only-child{margin-left:auto}
+@media(max-width:560px){.fprel .facts:only-child{margin-left:0}}
+
+/* khối "đang nghe" bên trái thanh quan hệ (chỉ hiện với bạn bè) */
+.fprel .fnow{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 auto}
+.fprel .fnow>div{min-width:0;display:flex;flex-direction:column;gap:2px}
+.fprel .fnow b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fprel .fnow small{font-size:12px;color:var(--mu)}
+.fnow .eq{flex:none;display:flex;align-items:flex-end;gap:3px;width:30px;height:30px;padding:7px 8px;border-radius:50%;background:var(--pr2);box-sizing:border-box}
+.fnow .eq s{display:block;flex:1;height:100%;border-radius:2px;background:var(--pr);transform-origin:bottom;animation:wlWave .9s ease-in-out infinite}
+.fnow .eq s:nth-child(2){animation-delay:.2s}.fnow .eq s:nth-child(3){animation-delay:.4s}
+@media(prefers-reduced-motion:reduce){.fnow .eq s{animation:none;transform:scaleY(.7)}}
+.fprel .facts:only-child{margin-left:auto}
+.fprel .fnow+.facts{margin-left:0}
+
+.fcard,.fmain,.fn{min-width:0}
+.fgrid>*,.flist-in>*{min-width:0;max-width:100%}
+
+/* ===== @nickname ===== */
+.fme{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--pr2)}
+.fme[hidden]{display:none}
+.fme-t{display:flex;flex-direction:column;gap:1px;min-width:0}
+.fme-t small{font-size:12px;color:var(--tx3)}
+.fme-t b{font-size:16px;color:var(--pr);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fme-a{display:flex;gap:8px;flex:none}
+.fcard.fself{border-style:dashed}
+.fhandle{margin:2px 0 4px;font-size:14px;font-weight:600;color:var(--pr)}
+.acct-head small.nickline{display:block;margin-top:2px;color:var(--pr);font-weight:600}
+.acct-head small.nickline:empty{display:none}
+.nickwrap{position:relative}
+.nickwrap>span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mu);font-weight:600;pointer-events:none}
+.nickwrap>input{padding-left:30px!important}
+.fhint{margin:6px 2px 0;font-size:12.5px;line-height:1.45;color:var(--mu)}
+.fhint.ok{color:#16a34a;font-weight:600}.fhint.no{color:var(--red);font-weight:600}
+html[data-theme=dark] .fhint.ok{color:#4ade80}
+@media(max-width:560px){.fme{flex-direction:column;align-items:stretch}.fme-a .fbtn{flex:1}}
+
+.fhint.lock{color:var(--tx2);font-weight:600}
+#pNick:disabled{opacity:.65;cursor:not-allowed}

@@ -14,7 +14,7 @@ function load(){try{var r=JSON.parse(localStorage.getItem(KEY)||"[]");lists=Arra
 function save(){try{localStorage.setItem(KEY,JSON.stringify(lists))}catch(e){}}
 function loadHidden(){try{var r=JSON.parse(localStorage.getItem(HKEY)||"[]");hidden=Array.isArray(r)?r:[]}catch(e){hidden=[]}}
 function saveHidden(){try{localStorage.setItem(HKEY,JSON.stringify(hidden))}catch(e){}}
-function nameOf(el){var b=el.querySelector("b");if(!b)return"";return(b.firstChild?b.firstChild.textContent:b.textContent).trim()}
+function nameOf(el){var b=el.querySelector("b");return b&&b.firstChild?window.mjSourceText(b.firstChild).trim():""}
 /* các mục có sẵn trong HTML: dòng ở panel phải + ô ở trang Thư viện */
 function staticRows(){return[].slice.call(document.querySelectorAll("#rcList > .row:not([data-upl])"))}
 function staticTiles(){return[].slice.call(document.querySelectorAll("#lib-list > div:not([data-upl]):not(#plNewTile)"))}
@@ -75,7 +75,7 @@ function svId(title){return "sv-"+String(title).toLowerCase().replace(/\s+/g,"-"
 function isBuiltin(title){return staticRows().some(function(el){return nameOf(el)===title})}
 function isSaved(title){var id=svId(title);return lists.some(function(x){return x.id===id})}
 function toggleCurrent(){
-  var title=$("pl-name").textContent.trim(),cur=window._curPL||[];
+  var title=playlistName(),cur=window._curPL||[];
   if(isBuiltin(title)){                                   /* playlist có sẵn đã xoá -> lưu lại = khôi phục */
     hidden=hidden.filter(function(n){return n!==title});saveHidden();applyHidden();
     toast("Đã lưu “"+title+"” vào thư viện");return true;
@@ -101,17 +101,21 @@ function openPL(id){
   pendingId=id;
   playlist(pl.name,subOf(pl)+" · của bạn",pl.img,tracksOf(pl).map(function(t){return[t.t,t.a,t.c]}));
 }
+function playlistName(){
+  var title=$("pl-name").firstChild;
+  return title?window.mjSourceText(title).trim():"";
+}
 /* gắn nút "Xoá playlist" vào trang playlist (chỉ hiện với playlist của bạn) */
 function decorate(id){
   var acts=document.querySelector("#view-playlist .acts"),sv=$("pl-save");if(!acts)return;
   var del=$("pl-del");
   if(!del){del=document.createElement("button");del.type="button";del.className="btn o";del.id="pl-del";del.textContent="Xoá playlist";acts.appendChild(del)}
-  var title=$("pl-name").textContent.trim();
+  var title=playlistName();
   if(id){del.hidden=false;del.dataset.id=id;if(sv)sv.hidden=true}
   else if(isBuiltin(title)&&!isHidden(title)){del.hidden=false;del.dataset.id="b:"+title;if(sv)sv.hidden=true}
   else{
     del.hidden=true;del.dataset.id="";
-    if(sv){sv.hidden=false;var on=isSaved($("pl-name").textContent.trim());sv.dataset.s=on?"1":"0";sv.textContent=on?"✓ Đã lưu vào thư viện":"Lưu vào thư viện"}
+    if(sv){sv.hidden=false;var on=isSaved(title);sv.dataset.s=on?"1":"0";sv.textContent=on?"✓ Đã lưu vào thư viện":"Lưu vào thư viện"}
   }
 }
 var origPlaylist=window.playlist;

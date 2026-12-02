@@ -1,14 +1,14 @@
 (function(){
 var K="mj-theme",R=document.documentElement;
 function tt(s){return window.mjT?window.mjT(s):s}
-if(window.D&&D.en){D.en["Chuyển sang chế độ tối"]="Switch to dark mode";D.en["Chuyển sang chế độ sáng"]="Switch to light mode";D.en["Chế độ tối"]="Dark mode";D.en["Chế độ sáng"]="Light mode"}
 function cur(){return R.getAttribute("data-theme")==="dark"?"dark":"light"}
 function paint(){
   var d=cur()==="dark",act=d?"Chuyển sang chế độ sáng":"Chuyển sang chế độ tối",lbl=d?"Chế độ sáng":"Chế độ tối";
-  document.querySelectorAll("[data-mj-theme]").forEach(function(b){b.setAttribute("aria-label",tt(act));if(b.classList.contains("mj-theme"))b.title=tt(lbl)});
-  document.querySelectorAll("[data-mj-tbtn]").forEach(function(b){b.setAttribute("aria-label",act)});
-  document.querySelectorAll("[data-mj-tlabel]").forEach(function(e){e.textContent=lbl});
-  document.querySelectorAll("[data-mj-tsub]").forEach(function(e){e.textContent=d?"Đang dùng chế độ tối":"Đang dùng chế độ sáng"});
+  document.querySelectorAll("[data-mj-theme]").forEach(function(b){
+    b.setAttribute("aria-label",tt(act));
+    if(b.classList.contains("mj-theme"))b.title=tt(lbl);
+  });
+  document.querySelectorAll("[data-mj-tlabel]").forEach(function(e){e.textContent=tt(lbl)});
   var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content",d?"#14161b":"#ffffff");
 }
 function set(m){
@@ -30,7 +30,6 @@ function toggle(){
 }
 window.mjTheme={get:cur,set:set,toggle:toggle};
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-mj-theme]");if(!b)return;e.preventDefault();window.mjTheme.toggle(e)});
-document.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".opt[data-mj-theme]")){e.preventDefault();window.mjTheme.toggle()}});
 window.addEventListener("storage",function(e){if(e.key===K){if(e.newValue==="dark")R.setAttribute("data-theme","dark");else R.removeAttribute("data-theme");paint()}});
 var prev=window.mjLangRefresh;window.mjLangRefresh=function(){if(prev)prev.apply(this,arguments);paint()};
 paint();

@@ -8,7 +8,13 @@ var LD={
  "Tập luyện":"Nhịp nhanh, bass mạnh để giữ nhịp chạy.",
  "Lái xe":"Những bản nhạc dễ chìm vào trên đường dài.",
  "Nghỉ ngơi":"Giọng hát êm và tiết tấu chậm để thả lỏng.",
- "Chiều mưa":"Âm sắc ấm, trầm lắng hợp một chiều mưa."
+ "Chiều mưa":"Âm sắc ấm, trầm lắng hợp một chiều mưa.",
+ "Buồn":"Giai điệu chậm và giọng hát day dứt, để cảm xúc được thả ra nhẹ nhàng.",
+ "Vui vẻ":"Tiết tấu tươi và giai điệu rộn ràng giúp tâm trạng bay lên.",
+ "Party":"Nhịp dance mạnh, bass dày để cả nhóm cùng quẩy.",
+ "Cà phê":"Âm thanh ấm, thư thả, hợp một ly cà phê và góc quán yên tĩnh.",
+ "Lãng mạn":"Giọng hát mượt và nhịp chậm cho những buổi tối bên nhau.",
+ "Du lịch":"Những bản nhạc mở rộng không gian cho chuyến đi và những chân trời mới."
 };
 var lpCtx="Học tập";
 function lpDraw(){
@@ -194,15 +200,16 @@ window.submitAuth=function(e){
   showSuccess(user,reg);
 };
 
+window.mjSocialDone=function(u,reg){showSuccess(u,reg)};
 var okReg=false;
 function renderOk(u,reg){
   var esc=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")};
   $("okTitle").textContent=reg?T("Đăng ký thành công!"):T("Đăng nhập thành công!");
   var l1=reg?T("Chào mừng {n} đến với MeloJam 🎉"):T("Chào mừng {n} quay lại 👋");
   var l2=reg?T("Tài khoản của bạn đã sẵn sàng."):T("Đang đưa bạn vào MeloJam…");
-  if(u&&u.role==="admin"){l1="Chào mừng {n} quay lại 🛡️";l2="Đang đưa bạn vào trang quản trị…"}
+  if(u&&u.role==="admin"){l1=T("Chào mừng {n} quay lại 🛡️");l2=T("Đang đưa bạn vào trang quản trị…")}
   $("okMsg").innerHTML=esc(l1).replace("{n}","<b></b>")+"<br>"+esc(l2);
-  $("okMsg").querySelector("b").textContent=u.name;
+  $("okMsg").querySelector("b").textContent=u.role==="admin"?T(u.name):u.name;
 }
 function showSuccess(u,reg){
   pending=u;okReg=reg;
@@ -218,6 +225,7 @@ window.finishAuth=function(){
   var wasReg=okReg;
   if(u&&u.role==="admin"&&window.mjEnterAdmin){pending=null;try{$("authModal").hidden=true;showMain();$("authForm").reset()}catch(err){}window.mjEnterAdmin(u);return}
   enterApp(u);toast(wasReg?"Chào mừng "+u.name+" đến với MeloJam!":"Chào mừng trở lại, "+u.name+"!");
+  if(wasReg&&window.mjWelcome)window.mjWelcome();   /* chỉ tài khoản mới đăng ký mới được hỏi hoàn cảnh nghe */
 };
 function toast(msg){
   var t=$("mjToast");t.hidden=false;t.innerHTML='<i>✓</i><span></span>';t.querySelector("span").textContent=msg;
@@ -228,27 +236,42 @@ function toast(msg){
 var curUser=null;
 function applyUser(u){
   if(!u)return;curUser=u;
-  document.querySelectorAll(".mename,.acct-head b").forEach(function(n){n.textContent=u.name});
-  document.querySelectorAll(".acct-head small").forEach(function(n){if(/@/.test(n.textContent))n.textContent=u.email});
+  document.querySelectorAll(".mename,.acct-head b").forEach(function(n){
+    n.setAttribute("translate","no");n.textContent=u.name;
+  });
+  document.querySelectorAll(".acct-head small").forEach(function(n){if(!n.classList.contains("js-nick")&&/@/.test(n.textContent))n.textContent=u.email});
+  /* @nickname: người dùng cũ chưa có thì hệ thống tự sinh */
+  if(!u.nick&&window.MJNick){u.nick=MJNick.gen(u.name);try{localStorage.setItem("mj-auth",JSON.stringify(u))}catch(e){}}
+  document.querySelectorAll(".js-nick").forEach(function(n){n.textContent=u.nick?"@"+u.nick:""});
+  if($("pNick")&&u.nick)$("pNick").value=u.nick;
+  if(window.MJNick)MJNick.syncLock();
   if($("pName"))$("pName").value=u.name;
   if($("pEmail"))$("pEmail").value=u.email;
-  if($("pGender")&&u.gender)$("pGender").value=u.gender;
+  if($("pGender")&&u.gender){
+    var oldGender={Female:"Nữ",Male:"Nam",Other:"Khác"};
+    $("pGender").value=Object.hasOwn(oldGender,u.gender)?oldGender[u.gender]:u.gender;
+  }
   if($("pYear")&&u.year)$("pYear").value=u.year;
+  try{document.dispatchEvent(new CustomEvent("mj:user",{detail:u}))}catch(e){}
 }
 
 /* ---------- Lưu thông tin cá nhân ---------- */
-var PF=[["pName","ePName"],["pEmail","ePEmail"],["pYear","ePYear"]];
+var PF=[["pName","ePName"],["pNick","ePNick"],["pEmail","ePEmail"],["pYear","ePYear"]];
 function pfErr(inp,err,msg){var i=$(inp),e=$(err);e.textContent=msg||"";e.classList.toggle("show",!!msg);i.classList.remove("bad");if(msg){void i.offsetWidth;i.classList.add("bad");i.setAttribute("aria-invalid","true")}else i.removeAttribute("aria-invalid")}
 PF.forEach(function(p){$(p[0]).addEventListener("input",function(){if($(p[1]).classList.contains("show"))pfErr(p[0],p[1],"")})});
 window.saveProfile=function(){
   var name=$("pName").value.trim().replace(/\s+/g," "),em=$("pEmail").value.trim(),yr=$("pYear").value.trim(),err={};
   if(!name)err.pName="Vui lòng nhập họ và tên.";else if(name.length<2)err.pName="Họ và tên cần ít nhất 2 ký tự.";
+  var nick=window.MJNick?MJNick.clean($("pNick").value):"",nm=window.MJNick?MJNick.check(nick,curUser&&curUser.nick):"";
+  var curN=curUser&&curUser.nick||"";
+  if(!nm&&nick!==curN&&window.MJNick){var LK=MJNick.lock(curUser);if(LK.locked)nm="Bạn chỉ đổi được tên người dùng 1 lần mỗi 30 ngày. Còn "+LK.days+" ngày nữa.";}
+  if(nm)err.pNick=nm;
   if(!em)err.pEmail="Vui lòng nhập email.";else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))err.pEmail="Email chưa đúng định dạng, ví dụ ban@email.com.";
   if(yr&&(!/^\d{4}$/.test(yr)||+yr<1930||+yr>new Date().getFullYear()))err.pYear="Năm sinh không hợp lệ, ví dụ 2004.";
   var first=null;
   PF.forEach(function(p){pfErr(p[0],p[1],err[p[0]]||"");if(err[p[0]]&&!first)first=p[0]});
   if(first){$(first).focus();return}
-  var u={name:name,email:em,gender:$("pGender").value,year:yr};
+  var u=Object.assign({},curUser||{},{name:name,email:em,gender:$("pGender").value,year:yr,nick:nick,nickChangedAt:(nick!==curN?Date.now():(curUser&&curUser.nickChangedAt))});
   try{localStorage.setItem("mj-auth",JSON.stringify(u))}catch(e){}
   applyUser(u);
   var btn=$("pSave");btn.textContent="✓ Đã lưu thay đổi";clearTimeout(btn._t);btn._t=setTimeout(function(){btn.textContent="Lưu thay đổi"},2200);
@@ -258,6 +281,7 @@ window.saveProfile=function(){
 function enterApp(u){
   document.body.classList.remove("guest");          /* vào app trước tiên */
   pending=null;clearTimeout(okTimer);
+  if(!u.nick&&window.MJNick)u.nick=MJNick.gen(u.name);   /* đăng ký xong là có sẵn @nickname */
   try{localStorage.setItem("mj-auth",JSON.stringify(u));localStorage.setItem("mj-session","1")}catch(err){}
   try{applyUser(u)}catch(err){}
   try{$("authModal").hidden=true;showMain();$("authForm").reset()}catch(err){}

@@ -92,7 +92,7 @@ UNLOCK_EVS.forEach(function(ev){document.addEventListener(ev,unlockAdAudio,true)
 
 function showAd(kind,go,next,hold){
   var c=cfg(),cr=CREATIVES[rot=pickIdx()],o=$("advOverlay");
-  curCr=cr;endedN=0;skips=[];proceed=go;isOpen=true;startT=performance.now();lastTick=0;
+  curCr=cr;endedN=0;skips=[];proceed=go;isOpen=true;startT=performance.now();lastRemaining=null;
   snd=null;sndDur=0;sndBad=false;sndSusp=false;
   var src=cr.sound,sec=0;
   if(cr.snd!==false&&!src){                               /* xoay phiên giữa các sound trong cfg.adSounds */
@@ -123,11 +123,13 @@ function showAd(kind,go,next,hold){
   var nx=$("advNext");nx.textContent="";
   if(next&&next.t){var b=document.createElement("b");b.textContent=next.t+(next.s?" – "+next.s:"");nx.appendChild(document.createTextNode("Tiếp theo: "));nx.appendChild(b)}
   $("advBar").style.width="0%";
+  $("advSkipWidth").textContent=skipLabel(Math.ceil(c.skippableAfter));
   o.classList.remove("closing");o.hidden=false;
   tickAd();clearInterval(timer);timer=setInterval(tickAd,100);
   setTimeout(function(){var s=$("advCard");if(s)try{s.focus({preventScroll:true})}catch(e){}},60);   /* focus vào khung, không vào nút nào: tránh lỡ bấm Space/Enter là nâng cấp */
 }
-var lastTick=0;
+var lastRemaining=null;
+function skipLabel(remaining){return remaining>0?"Bỏ qua sau "+remaining+"s":"Bỏ qua ›"}
 function tickAd(){
   var nowT=performance.now();
   if(window.isPremium){closeAd();return}                   /* đã nâng cấp xong: hết quảng cáo */
@@ -138,9 +140,12 @@ function tickAd(){
   }
   $("advBar").style.width=Math.min(100,el/total*100)+"%";
   $("advTime").textContent=(useSnd?"🔊 ":"")+fmt(Math.min(el,total))+" / "+fmt(Math.round(total));
-  var remain=Math.ceil(c.skippableAfter-el);
-  if(remain>0){sk.disabled=true;sk.textContent="Bỏ qua sau "+remain+"s"}
-  else if(sk.disabled){sk.disabled=false;sk.textContent="Bỏ qua ›"}
+  var remain=Math.max(0,Math.ceil(c.skippableAfter-el));
+  if(remain!==lastRemaining){
+    lastRemaining=remain;
+    sk.disabled=remain>0;
+    $("advSkipLabel").textContent=skipLabel(remain);
+  }
   if(el>=total-0.05||(useSnd&&snd.ended))closeAd();
 }
 function closeAd(then){

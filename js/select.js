@@ -16,11 +16,12 @@
     var list=document.createElement("ul");list.className="msel-list";list.setAttribute("role","listbox");list.tabIndex=-1;
     wrap.appendChild(btn);wrap.appendChild(list);
     var opts=[],act=-1;
+    function optionText(o){return o.hasAttribute("label")?o.label:Array.from(o.childNodes).map(window.mjSourceText).join("").trim()}
     function build(){
       list.innerHTML="";opts=[];
       Array.prototype.forEach.call(sel.options,function(o,i){
         var li=document.createElement("li");li.className="msel-opt";li.setAttribute("role","option");
-        li.innerHTML="<span></span>"+CHECK;li.firstChild.textContent=o.text;
+        li.innerHTML="<span></span>"+CHECK;li.firstChild.textContent=optionText(o);
         li.addEventListener("mousedown",function(e){e.preventDefault()});
         li.addEventListener("click",function(){choose(i)});
         li.addEventListener("mousemove",function(){setAct(i)});
@@ -28,7 +29,7 @@
       });sync();
     }
     function sync(){
-      var i=sel.selectedIndex;txt.textContent=i>=0?sel.options[i].text:"";
+      var i=sel.selectedIndex;txt.textContent=i>=0?optionText(sel.options[i]):"";
       opts.forEach(function(li,k){li.setAttribute("aria-selected",k===i?"true":"false")});
     }
     function setAct(i){
